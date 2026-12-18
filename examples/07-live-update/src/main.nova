@@ -1,0 +1,18 @@
+mod "live_demo" {
+    name = "Live Update Demo"
+    version = "1.0.0"
+}
+
+fn message() -> string {
+    return "version 1"
+}
+
+on tick(n) {
+    if n % 5 == 0 {
+        log("heartbeat " + message() + " @" + n)
+    }
+}
+
+on player_join(player) {
+    player.send_message(message())
+}

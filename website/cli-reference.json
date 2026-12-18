@@ -1,0 +1,521 @@
+{
+  "loaderVersion": "0.1.0",
+  "minecraft": "1.20.1",
+  "commands": [
+    {
+      "name": "help",
+      "arguments": "[COMMAND]",
+      "description": "Show command help.",
+      "options": [
+        {
+          "name": "--json",
+          "description": "Emit the full machine-readable reference.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova help",
+        "nova help build",
+        "nova help --json"
+      ],
+      "output": "Command overview or detailed usage.",
+      "errors": "1 for an unknown command."
+    },
+    {
+      "name": "version",
+      "arguments": "[PROJECT]",
+      "description": "Show CLI, loader, project, Minecraft and Java versions.",
+      "options": [],
+      "examples": [
+        "nova version"
+      ],
+      "output": "CLI and loader version, Minecraft target, JVM and OS. Project version when available.",
+      "errors": "1 for an invalid explicit project."
+    },
+    {
+      "name": "doctor",
+      "arguments": "[PROJECT]",
+      "description": "Check Java, the CLI installation, Minecraft cache and an optional project.",
+      "options": [
+        {
+          "name": "--net",
+          "description": "Probe the official Minecraft download hosts.",
+          "repeatable": false
+        },
+        {
+          "name": "--verify-mdk",
+          "description": "Check every extracted file against the MDK manifest.",
+          "repeatable": false
+        },
+        {
+          "name": "--mod",
+          "value": "DIR",
+          "description": "Include another local mod project. Repeat for dependencies.",
+          "repeatable": true
+        }
+      ],
+      "examples": [
+        "nova doctor",
+        "nova doctor --verify-mdk"
+      ],
+      "output": "Java and compiler checks, cache state, project validation and build tools.",
+      "errors": "1 for a required check failure."
+    },
+    {
+      "name": "create",
+      "arguments": "NAME",
+      "description": "Create a source project in a new directory.",
+      "options": [
+        {
+          "name": "--template",
+          "value": "NAME",
+          "description": "Choose hello-world (default), content, resources or dependency.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova create ExampleMod",
+        "nova create GemMod --template content"
+      ],
+      "output": "Path to the new project.",
+      "errors": "1 for an invalid name, template or existing destination."
+    },
+    {
+      "name": "validate",
+      "arguments": "[PROJECT ...]",
+      "description": "Validate source, metadata, dependency graph and packaged resource layout.",
+      "options": [
+        {
+          "name": "--mod",
+          "value": "DIR",
+          "description": "Include another local mod project. Repeat for dependencies.",
+          "repeatable": true
+        }
+      ],
+      "examples": [
+        "nova validate",
+        "nova validate --mod ../CoreMod"
+      ],
+      "output": "OK: load order, or validation diagnostics.",
+      "errors": "1 for an invalid project, incompatible loader, or unresolved dependency."
+    },
+    {
+      "name": "build",
+      "arguments": "[PROJECT]",
+      "description": "Compile a project and write a source distribution ZIP.",
+      "options": [
+        {
+          "name": "--mod",
+          "value": "DIR",
+          "description": "Include another local mod project. Repeat for dependencies.",
+          "repeatable": true
+        },
+        {
+          "name": "--clean",
+          "description": "Remove Nova output for the primary project before compilation.",
+          "repeatable": false
+        },
+        {
+          "name": "--verbose",
+          "description": "Print project and dependency paths.",
+          "repeatable": false
+        },
+        {
+          "name": "--release",
+          "description": "Run the loader smoke check before writing the source candidate.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova build",
+        "nova build --clean --verbose",
+        "nova build --release"
+      ],
+      "output": "BUILD OK and the artifact location.",
+      "errors": "1 for validation, compilation, smoke or I/O failure."
+    },
+    {
+      "name": "fetch",
+      "arguments": "ZIP_OR_URL",
+      "description": "Verify and stage a pinned Nova source dependency for inspection in the current project.",
+      "options": [
+        {
+          "name": "--sha256",
+          "value": "HASH",
+          "description": "Required trusted lowercase SHA-256 of the source ZIP.",
+          "repeatable": false
+        },
+        {
+          "name": "--offline",
+          "description": "Use only local ZIPs and verified cache entries.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova fetch core.zip --sha256 HASH --offline"
+      ],
+      "output": "The verified mod version and a fresh --mod directory. HTTPS is restricted to raw.githubusercontent.com.",
+      "errors": "1 for an invalid archive, missing pin, offline cache miss or download failure."
+    },
+    {
+      "name": "test",
+      "arguments": "[PROJECT]",
+      "description": "Compile the selected graph and run a loader lifecycle smoke test.",
+      "options": [
+        {
+          "name": "--mod",
+          "value": "DIR",
+          "description": "Include another local mod project. Repeat for dependencies.",
+          "repeatable": true
+        },
+        {
+          "name": "--loader",
+          "description": "Run the Nova repository Gradle suites from a source installation.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova test",
+        "nova test --loader"
+      ],
+      "output": "PASS, FAIL and SKIP summary for project checks, or the Gradle suite output.",
+      "errors": "1 for project failures. The repository mode forwards the Gradle exit code."
+    },
+    {
+      "name": "clean",
+      "arguments": "[PROJECT]",
+      "description": "Remove Nova-generated output for the primary project.",
+      "options": [],
+      "examples": [
+        "nova clean"
+      ],
+      "output": "Generated output removed, or no output present.",
+      "errors": "1 for an invalid project, linked output path or I/O failure."
+    },
+    {
+      "name": "runClient",
+      "arguments": "[PROJECT]",
+      "description": "Build and launch the offline Minecraft development client.",
+      "options": [
+        {
+          "name": "--mod",
+          "value": "DIR",
+          "description": "Include another local mod project. Repeat for dependencies.",
+          "repeatable": true
+        },
+        {
+          "name": "--root",
+          "value": "DIR",
+          "description": "Use an isolated Minecraft cache (default ~/.nova/minecraft).",
+          "repeatable": false
+        },
+        {
+          "name": "--java",
+          "value": "FILE",
+          "description": "Use the specified Java 17 executable for the game.",
+          "repeatable": false
+        },
+        {
+          "name": "--offline",
+          "description": "Use existing game files without network access.",
+          "repeatable": false
+        },
+        {
+          "name": "--game-dir",
+          "value": "DIR",
+          "description": "Use a separate game directory inside or outside the cache.",
+          "repeatable": false
+        },
+        {
+          "name": "--dry-run",
+          "description": "Prepare the launch and print the JVM command without starting Minecraft.",
+          "repeatable": false
+        },
+        {
+          "name": "--stop-on",
+          "value": "REGEX",
+          "description": "Stop after matching game output. Intended for smoke tests.",
+          "repeatable": false
+        },
+        {
+          "name": "--max-seconds",
+          "value": "N",
+          "description": "Limit game execution to a positive number of seconds.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova runClient",
+        "nova runClient --offline"
+      ],
+      "output": "Mod load and game logs, or the prepared JVM command.",
+      "errors": "1 for project or usage errors, 7 for Java, 8 for installation, 124 for timeout. Game exit otherwise."
+    },
+    {
+      "name": "runServer",
+      "arguments": "",
+      "description": "Report dedicated server availability.",
+      "options": [],
+      "examples": [
+        "nova runServer"
+      ],
+      "output": "Dedicated server support is unavailable.",
+      "errors": "4 (unsupported)."
+    },
+    {
+      "name": "install",
+      "arguments": "",
+      "description": "Provision or check the local Minecraft development cache for the installed Nova loader.",
+      "options": [
+        {
+          "name": "--root",
+          "value": "DIR",
+          "description": "Use an isolated Minecraft cache (default ~/.nova/minecraft).",
+          "repeatable": false
+        },
+        {
+          "name": "--java",
+          "value": "FILE",
+          "description": "Use the specified Java 17 executable for the game.",
+          "repeatable": false
+        },
+        {
+          "name": "--offline",
+          "description": "Use existing game files without network access.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova install",
+        "nova install --offline"
+      ],
+      "output": "install complete.",
+      "errors": "7 for Java, 8 for missing or invalid game files, 1 for usage errors."
+    },
+    {
+      "name": "update",
+      "arguments": "",
+      "description": "Report whether automatic Nova updates are available.",
+      "options": [],
+      "examples": [
+        "nova update"
+      ],
+      "output": "No trusted automatic updater is configured. Verify and extract a new MDK manually.",
+      "errors": "4 (unsupported)."
+    },
+    {
+      "name": "check",
+      "arguments": "FILE",
+      "description": "Check one Nova source file without emitting classes.",
+      "options": [],
+      "examples": [
+        "nova check src/main.nova"
+      ],
+      "output": "Source diagnostics.",
+      "errors": "1 for invalid source or an unreadable file."
+    },
+    {
+      "name": "reload",
+      "arguments": "PROJECT",
+      "description": "Request a behavioral patch in an active development session.",
+      "options": [],
+      "examples": [
+        "nova reload ."
+      ],
+      "output": "Patch outcome.",
+      "errors": "1 for compile or project errors, 2 when restart is required, 3 for an unavailable or rejected patch."
+    },
+    {
+      "name": "watch",
+      "arguments": "PROJECT [COUNT]",
+      "description": "Watch the main source and request a reload after each change.",
+      "options": [],
+      "examples": [
+        "nova watch . 1"
+      ],
+      "output": "Watch and reload outcomes.",
+      "errors": "Returns the final reload status. A positive COUNT ends the watcher after that many changes."
+    },
+    {
+      "name": "launch",
+      "arguments": "",
+      "description": "Prepare, inspect the command for, or start the Minecraft development client.",
+      "options": [
+        {
+          "name": "--root",
+          "value": "DIR",
+          "description": "Use an isolated Minecraft cache (default ~/.nova/minecraft).",
+          "repeatable": false
+        },
+        {
+          "name": "--mc",
+          "value": "ID",
+          "description": "Select Minecraft version metadata. The verified target is 1.20.1.",
+          "repeatable": false
+        },
+        {
+          "name": "--version-json",
+          "value": "FILE",
+          "description": "Use explicit Minecraft version metadata.",
+          "repeatable": false
+        },
+        {
+          "name": "--mod",
+          "value": "DIR",
+          "description": "Include another local mod project. Repeat for dependencies.",
+          "repeatable": true
+        },
+        {
+          "name": "--java",
+          "value": "FILE",
+          "description": "Use the specified Java 17 executable for the game.",
+          "repeatable": false
+        },
+        {
+          "name": "--game-dir",
+          "value": "DIR",
+          "description": "Use a separate game directory inside or outside the cache.",
+          "repeatable": false
+        },
+        {
+          "name": "--offline",
+          "description": "Use existing game files without network access.",
+          "repeatable": false
+        },
+        {
+          "name": "--dry-run",
+          "description": "Prepare the launch and print the JVM command without starting Minecraft.",
+          "repeatable": false
+        },
+        {
+          "name": "--stop-on",
+          "value": "REGEX",
+          "description": "Stop after matching game output. Intended for smoke tests.",
+          "repeatable": false
+        },
+        {
+          "name": "--max-seconds",
+          "value": "N",
+          "description": "Limit game execution to a positive number of seconds.",
+          "repeatable": false
+        },
+        {
+          "name": "--user",
+          "value": "NAME",
+          "description": "Offline development player name.",
+          "repeatable": false
+        },
+        {
+          "name": "--client-jar",
+          "value": "PATH",
+          "description": "Local client override for offline fixtures.",
+          "repeatable": false
+        },
+        {
+          "name": "--nova-classpath",
+          "value": "PATHS",
+          "description": "Explicit launch classpath using the OS path separator.",
+          "repeatable": false
+        },
+        {
+          "name": "--jvm-arg",
+          "value": "ARG",
+          "description": "Extra child JVM argument.",
+          "repeatable": true
+        },
+        {
+          "name": "--grace-ms",
+          "value": "N",
+          "description": "Delay before a requested stop.",
+          "repeatable": false
+        },
+        {
+          "name": "--no-assets",
+          "description": "Skip asset provisioning.",
+          "repeatable": false
+        },
+        {
+          "name": "--install-only",
+          "description": "Prepare game files and exit.",
+          "repeatable": false
+        },
+        {
+          "name": "--allow-any-java",
+          "description": "Override Java selection for plumbing tests.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova launch --offline --mod . --dry-run"
+      ],
+      "output": "Install, command or process logs.",
+      "errors": "1 for usage/build errors, 7 for Java, 8 for installation, 124 for timeout. Game exit otherwise."
+    },
+    {
+      "name": "inspect",
+      "arguments": "",
+      "description": "Inspect Minecraft launcher metadata against expected fields.",
+      "options": [
+        {
+          "name": "--root",
+          "value": "DIR",
+          "description": "Use an isolated Minecraft cache (default ~/.nova/minecraft).",
+          "repeatable": false
+        },
+        {
+          "name": "--mc",
+          "value": "ID",
+          "description": "Select Minecraft version metadata. The verified target is 1.20.1.",
+          "repeatable": false
+        },
+        {
+          "name": "--version-json",
+          "value": "FILE",
+          "description": "Use explicit Minecraft version metadata.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova inspect --mc 1.20.1"
+      ],
+      "output": "PASS, FAIL and blocked metadata checks.",
+      "errors": "1 for incompatible metadata, 8 for unavailable official metadata."
+    },
+    {
+      "name": "devHost",
+      "arguments": "[PROJECT]",
+      "description": "Start the simulated development host with local live reload.",
+      "options": [
+        {
+          "name": "--mod",
+          "value": "DIR",
+          "description": "Include another local mod project. Repeat for dependencies.",
+          "repeatable": true
+        },
+        {
+          "name": "--ticks",
+          "value": "N",
+          "description": "Stop after N simulated ticks.",
+          "repeatable": false
+        },
+        {
+          "name": "--tick-ms",
+          "value": "N",
+          "description": "Delay between simulated ticks in milliseconds.",
+          "repeatable": false
+        },
+        {
+          "name": "--auto-join",
+          "description": "Simulate a player join at tick three.",
+          "repeatable": false
+        }
+      ],
+      "examples": [
+        "nova devHost",
+        "nova devHost --ticks 3"
+      ],
+      "output": "Registry declarations, local session readiness, and host logs.",
+      "errors": "1 for project or argument errors. 3 if a module cannot load."
+    }
+  ]
+}

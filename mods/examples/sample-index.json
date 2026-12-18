@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "mods": [
+    {
+      "id": "example_fixture",
+      "name": "Example fixture",
+      "description": "Synthetic catalog record for validation only.",
+      "author": "NOVA examples",
+      "projectUrl": "https://example.invalid/example",
+      "icon": "https://example.invalid/icon.svg",
+      "screenshots": [
+        "https://example.invalid/screenshot.png"
+      ],
+      "license": "MIT",
+      "status": "experimental",
+      "versions": [
+        {
+          "version": "1.0.0",
+          "minecraftVersions": [
+            "1.20.1"
+          ],
+          "novaVersions": [
+            "0.1.0"
+          ],
+          "client": "untested",
+          "server": "untested",
+          "dependencies": [
+            {
+              "id": "core_lib",
+              "range": "^1.0.0"
+            }
+          ],
+          "downloadUrl": "https://example.invalid/source.zip",
+          "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ]
+    }
+  ]
+}

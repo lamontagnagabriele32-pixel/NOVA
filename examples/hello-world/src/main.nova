@@ -1,0 +1,8 @@
+mod "hello_world" {
+    name = "Hello World"
+    version = "1.0.0"
+}
+
+on game_start() {
+    log("Hello from NOVA!")
+}

@@ -1,0 +1,11 @@
+mod "hello_world" {
+    name = "Hello World"
+    version = "1.0.0"
+}
+
+// Runs every game tick; we only log once per second (20 ticks).
+on tick(n) {
+    if n % 20 == 0 {
+        log("Hello from Nova! tick " + n)
+    }
+}

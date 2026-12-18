@@ -1,0 +1,22 @@
+build/
+.gradle/
+.nova/
+*.class
+.idea/
+evidence/
+
+# Local tooling and output
+**/target/
+**/node_modules/
+**/__pycache__/
+**/.intellijPlatform/
+**/dist/
+/logs/
+/release/
+/tools/
+*.log
+*.pdb
+*.exe
+*.zip
+.env
+.env.*

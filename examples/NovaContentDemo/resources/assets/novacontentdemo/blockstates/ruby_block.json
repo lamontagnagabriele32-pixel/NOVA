@@ -1,0 +1,5 @@
+{
+  "variants": {
+    "": { "model": "novacontentdemo:block/ruby_block" }
+  }
+}

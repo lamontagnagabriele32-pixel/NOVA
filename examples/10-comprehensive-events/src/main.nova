@@ -1,0 +1,147 @@
+mod "comprehensive_events" {
+    name = "Comprehensive Events Demo"
+    version = "1.0.0"
+}
+
+creative_tab demo_tab {
+    name = "demo_tab"
+    title = "Events Demo"
+    icon = "diamond"
+}
+
+item event_wand {
+    name = "Event Wand"
+    texture = "comprehensive_events:item/event_wand"
+    stack_size = 1
+    rarity = epic
+}
+
+block event_block {
+    name = "Event Block"
+    texture = "comprehensive_events:block/event_block"
+    hardness = 2.0
+    resistance = 3.0
+    sound_type = "stone"
+    map_color = "diamond"
+    creative_tab = "demo_tab"
+}
+
+// Fired when the game starts (before Minecraft's main)
+on game_start() {
+    log("=== Comprehensive Events Demo loaded ===")
+}
+
+// Fired when the game stops
+on game_stop() {
+    log("=== Comprehensive Events Demo stopping ===")
+}
+
+// Fired every tick (both client and server)
+on tick(n) {
+    if n == 1 || n % 100 == 0 {
+        log("Tick: " + n + " - Phase: " + phase_name(n))
+    }
+}
+
+// Fired when a player joins the server
+on player_join(player) {
+    player.send_message("Welcome to Comprehensive Events Demo, " + player.name + "!")
+    log("Player joined: " + player.name + " (health: " + player.health + ")")
+}
+
+// Fired when a player leaves the server
+on player_leave(player) {
+    log("Player left: " + player.name)
+}
+
+// Fired when a block is broken (client or server)
+on block_break(player, pos) {
+    log(player.name + " broke block at " + pos.x + "," + pos.y + "," + pos.z)
+    if pos.y > 64 {
+        player.send_message("Mining at high altitude!")
+    }
+}
+
+// Fired when a block is placed
+on block_place(event, player) {
+    var blockName = event.block_id
+    var pos = event.pos
+    log(player.name + " placed " + blockName + " at " + pos.x + "," + pos.y + "," + pos.z)
+    player.send_message("Placed " + blockName)
+}
+
+// Fired when an entity dies
+on entity_death(event) {
+    log("Entity died: " + event.entity_id)
+}
+
+// Fired when a player heals
+on player_heal(player, amount) {
+    log(player.name + " healed by " + amount + " (health now: " + player.health + ")")
+}
+
+// Fired when local player sends chat
+on client_chat(event) {
+    var msg = event.message
+    if msg.starts_with("!") {
+        log("Command detected: " + msg)
+    }
+}
+
+// Fired when server player sends chat
+on server_chat(event) {
+    var msg = event.message
+    log("Server chat from " + event.player.name + ": " + msg)
+}
+
+// Fired when a screen opens
+on screen_open(event) {
+    log("Screen opened: " + event.screen_class)
+}
+
+// Fired when a screen closes
+on screen_close(event) {
+    log("Screen closed: " + event.screen_class)
+}
+
+// Fired when Minecraft registries are ready
+on registries_ready() {
+    log("Registries ready - all custom content registered")
+}
+
+// Fired when resources reload (F3+T)
+on resource_reload() {
+    log("Resources reloaded")
+}
+
+// Fired when resource packs change
+on resource_pack_change() {
+    log("Resource packs changed")
+}
+
+// Fired on server tick
+on server_tick(n) {
+    if n % 1200 == 0 {
+        log("Server tick: " + n + " (minute: " + (n / 1200) + ")")
+    }
+}
+
+// Helper function
+fn phase_name(n: int) -> string {
+    if n < 100 {
+        return "early"
+    } else if n < 1000 {
+        return "mid"
+    }
+    return "late"
+}
+
+// Custom command
+command "test_event" {
+    description = "Test event handlers"
+    execute(player) {
+        player.send_message("Test event command executed!")
+        player.heal(5.0)
+        log("Test command run by " + player.name)
+    }
+}

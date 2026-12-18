@@ -1,0 +1,19 @@
+[package]
+name = "nova-studio-compiler"
+version = "0.1.0"
+edition = "2021"
+description = "NOVA compiler integration for NOVA Studio"
+
+[dependencies]
+nova-studio-core = { path = "../nova-studio-core" }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+async-trait = { workspace = true }
+chrono = { workspace = true }
+sha2 = { workspace = true }

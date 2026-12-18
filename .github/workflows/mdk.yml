@@ -1,0 +1,25 @@
+name: MDK and native Studio
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  package:
+    strategy:
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - shell: bash
+        run: bash gradlew -PwithDevTools :nova-devtools:stageCli
+      - run: python scripts/mdk.py --smoke
+      - run: python scripts/test-mdk-install.py
+      - if: runner.os == 'Windows'
+        run: cargo test --manifest-path nova-studio-rust/Cargo.toml --workspace --locked

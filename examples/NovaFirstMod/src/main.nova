@@ -1,0 +1,140 @@
+mod "novafirstmod" {
+    name = "Nova First Mod"
+    version = "1.0.0"
+}
+
+creative_tab nova_first_tab {
+    name = "nova_first_tab"
+    title = "Nova First Mod"
+    icon = "ruby"
+}
+
+item ruby {
+    name = "Ruby"
+    texture = "novafirstmod:item/ruby"
+    stack_size = 64
+    rarity = rare
+}
+
+block ruby_block {
+    name = "Block of Ruby"
+    texture = "novafirstmod:block/ruby_block"
+    hardness = 5.0
+    resistance = 6.0
+    light_level = 0
+    sound_type = "metal"
+    map_color = "diamond"
+    creative_tab = "nova_first_tab"
+}
+
+block ruby_ore {
+    name = "Ruby Ore"
+    texture = "novafirstmod:block/ruby_ore"
+    hardness = 3.0
+    resistance = 5.0
+    sound_type = "stone"
+    map_color = "red"
+    requires_correct_tool = true
+    creative_tab = "nova_first_tab"
+}
+
+// Recipe: 9 Rubies = 1 Ruby Block (crafting_shaped)
+recipe ruby_block_from_ingots {
+    type = crafting_shaped
+    pattern = "[\"###\", \"###\", \"###\"]"
+    key = "{\"#\": \"ruby\"}"
+    result = "ruby_block"
+    count = 1
+}
+
+// Recipe: 1 Ruby Block = 9 Rubies (crafting_shapeless)
+recipe ruby_from_block {
+    type = crafting_shapeless
+    ingredients = "[\"ruby_block\"]"
+    result = "ruby"
+    count = 9
+}
+
+// Recipe: Smelt Ruby Ore -> Ruby
+recipe ruby_ore_smelting {
+    type = smelting
+    ingredients = "[\"ruby_ore\"]"
+    result = "ruby"
+    experience = 1.0
+    cooking_time = 200
+}
+
+// Custom function: calculate ruby bonus based on level
+fn calculate_ruby_bonus(level: int) -> int {
+    if level > 10 {
+        return level * 2
+    }
+    return level
+}
+
+// Custom function: get ruby tier name
+fn ruby_tier_name(count: int) -> string {
+    if count >= 64 {
+        return "Stack of Rubies"
+    } else if count >= 9 {
+        return "Block of Rubies"
+    } else if count >= 1 {
+        return "Some Rubies"
+    }
+    return "No Rubies"
+}
+
+// Event: Game start
+on game_start() {
+    log("NOVA-MOD-LOADED novafirstmod: Nova First Mod loaded successfully")
+}
+
+// Event: Game stop
+on game_stop() {
+    log("NOVA-MOD-STOPPING novafirstmod")
+}
+
+// Event: Player join - welcome message
+on player_join(player) {
+    var tier = ruby_tier_name(1)
+    player.send_message("Welcome, " + player.name + "! You have " + tier + "!")
+    log("Player joined: " + player.name + " (health: " + player.health + ")")
+}
+
+// Event: Player leave
+on player_leave(player) {
+    log("Player left: " + player.name)
+}
+
+// Event: Block break
+on block_break(player, pos) {
+    log(player.name + " broke block at " + pos.x + "," + pos.y + "," + pos.z)
+    if pos.y > 64 {
+        player.send_message("Mining at high altitude! Y=" + pos.y)
+    }
+}
+
+// Event: Block place
+on block_place(event, player) {
+    var blockName = event.block_id
+    var pos = event.pos
+    log(player.name + " placed " + blockName + " at " + pos.x + "," + pos.y + "," + pos.z)
+    if blockName == "novafirstmod:ruby_block" {
+        player.send_message("Placed a Ruby Block! Bonus: " + calculate_ruby_bonus(5))
+    }
+}
+
+// Event: Entity death
+on entity_death(event) {
+    log("Entity died: " + event.entity_id)
+}
+
+// Custom command
+command "ruby_bonus" {
+    description = "Calculate ruby bonus for a level"
+    execute(player) {
+        var bonus = calculate_ruby_bonus(15)
+        player.send_message("Ruby bonus for level 15: " + bonus)
+        log("Ruby bonus command run by " + player.name + ": level 15 -> " + bonus)
+    }
+}

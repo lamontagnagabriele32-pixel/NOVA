@@ -1,0 +1,40 @@
+// NOVA "block" template.
+//
+// Adds a custom block with its own creative tab.
+// The mod id below is replaced by NOVA Studio with the project id when the
+// project is generated.
+
+mod "nova_starter" {
+    name = "Nova Starter"
+    version = "1.0.0"
+}
+
+creative_tab starter_tab {
+    name = "starter_tab"
+    title = "Nova Starter"
+    icon = "ruby_block"
+}
+
+block ruby_block {
+    name = "Block of Ruby"
+    texture = "nova_starter:block/ruby_block"
+    hardness = 5.0
+    resistance = 6.0
+    light_level = 0
+    sound_type = "metal"
+    map_color = "diamond"
+    requires_correct_tool = true
+    creative_tab = "starter_tab"
+}
+
+on game_start() {
+    log("NOVA-MOD-LOADED nova_starter: custom block mod loaded")
+}
+
+on player_join(player) {
+    player.send_message("Welcome, " + player.name + "! Mine Ruby in the world.")
+}
+
+on block_break(player, pos) {
+    log(player.name + " broke a block at " + pos.x + "," + pos.y + "," + pos.z)
+}

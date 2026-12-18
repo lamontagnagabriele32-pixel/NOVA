@@ -1,0 +1,16 @@
+mod "join_message" {
+    name = "Join Message"
+    version = "1.0.0"
+}
+
+fn greeting(name: string) -> string {
+    return "Benvenuto nel mondo, " + name + "!"
+}
+
+on player_join(player) {
+    player.send_message(greeting(player.name))
+}
+
+on player_leave(player) {
+    log(player.name + " ha lasciato il gioco")
+}

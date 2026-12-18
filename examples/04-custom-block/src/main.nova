@@ -1,0 +1,11 @@
+mod "ruby_blocks" {
+    name = "Ruby Blocks"
+    version = "1.0.0"
+}
+
+block ruby_block {
+    name = "Block of Ruby"
+    texture = "textures/block/ruby_block.png"
+    hardness = 5.0
+    light_level = 7
+}

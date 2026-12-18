@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="${NOVA_HOME:-$(cd "$(dirname "$0")/.." && pwd)}"
+java_bin="${NOVA_JAVA:-${JAVA_HOME:+$JAVA_HOME/bin/}java}"
+if [[ -f "$root/mdk.json" ]]; then
+  cp="$root/lib/*"
+  staged=true
+elif [[ -d "$root/build/cli/lib" ]]; then
+  cp="$root/build/cli/lib/*"
+  staged=true
+elif [[ -d "$root/build/classes/nova-devtools" ]]; then
+  cp="$root/build/libs/*"
+  for dir in "$root"/build/classes/*; do
+    [[ -d "$dir" && "$dir" != */tests-* ]] && cp+=":$dir"
+  done
+  staged=false
+else
+  printf '%s\n' '[NOVA] Run bash gradlew -PwithDevTools :nova-devtools:stageCli first.' >&2
+  exit 1
+fi
+case "$(uname -s)" in
+  MINGW*|MSYS*)
+    root=$(cygpath -aw "$root")
+    cp=$(cygpath -pw "$cp")
+    ;;
+esac
+exec "$java_bin" "-Dnova.root=$root" "-Dnova.cli.staged=$staged" -cp "$cp" dev.nova.devtools.NovaCli "$@"

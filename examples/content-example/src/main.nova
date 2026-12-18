@@ -1,0 +1,11 @@
+mod "content_example" {
+    name = "Content Example"
+    version = "1.0.0"
+}
+
+item sample_gem {
+    name = "Sample Gem"
+    texture = "minecraft:item/diamond"
+    stack_size = 16
+    rarity = rare
+}

@@ -1,0 +1,302 @@
+{
+  "about": [
+    "About NOVA",
+    "An independent Minecraft: Java Edition mod loader with its own mod lifecycle and ecosystem.",
+    [
+      [
+        "Why NOVA exists",
+        "NOVA brings mod compilation, manifest validation and runtime loading into one development workflow. The loader gives each project an explicit identity and checks the dependency graph before initialization."
+      ],
+      [
+        "Project status",
+        "NOVA is in development. The current launch path targets Minecraft 1.20.1 on Java 17 in an offline development client."
+      ]
+    ],
+    [
+      "features",
+      "community"
+    ]
+  ],
+  "features": [
+    "Loader features",
+    "Explore the parts of the loader you can evaluate today.",
+    [
+      [
+        "Explicit dependency resolution",
+        "Nova reads each project's manifest and resolves required dependencies in deterministic order. Conflicts and missing dependencies produce diagnostics."
+      ],
+      [
+        "Runtime lifecycle",
+        "The bootstrap loads compiled projects before Minecraft starts. Developer tests cover lifecycle behavior and failure reporting."
+      ],
+      [
+        "Development feedback",
+        "The optional Nova compiler checks and compiles source. A local live-reload workflow handles eligible behavioral changes. Registry changes may require a restart."
+      ]
+    ],
+    [
+      "mod-development",
+      "compatibility"
+    ]
+  ],
+  "download": [
+    "Download",
+    "NOVA is in development. There is no public release download on this site.",
+    [
+      [
+        "Loader and CLI",
+        "The current client target is Minecraft 1.20.1 with JDK 17. Build the loader and CLI from the source repository."
+      ],
+      [
+        "Mod Development Kit",
+        "Produce a local ZIP with the staged libraries, command reference and launch scripts. Verify the SHA-256 before extraction."
+      ],
+      [
+        "Optional native Studio",
+        "Build the Rust workspace separately. Use the same MDK for editing, validation, compiler diagnostics and testing."
+      ]
+    ],
+    [
+      "documentation/mdk",
+      "documentation/studio",
+      "compatibility"
+    ]
+  ],
+  "documentation": [
+    "Documentation",
+    "Find the information you need to evaluate NOVA or develop a mod.",
+    [
+      [
+        "Start here",
+        "Set up a local build with Java 17 and validate a sample project."
+      ],
+      [
+        "Repository handbooks",
+        "The repository documentation index at docs/index.md links to the API, metadata specification, architecture and troubleshooting guides."
+      ]
+    ],
+    [
+      "getting-started",
+      "developers",
+      "mod-development",
+      "compatibility",
+      "faq"
+    ]
+  ],
+  "getting-started": [
+    "Getting started",
+    "Build NOVA locally and check a mod project on Windows.",
+    [
+      [
+        "Prerequisites",
+        "Use a complete NOVA source checkout, JDK 17, PowerShell 7 and Maven Central access for a clean build."
+      ],
+      [
+        "Stage the CLI and create a mod",
+        "Run the staging command from the checkout. With its scripts directory on PATH, run the remaining commands from your workspace.",
+        ".\\gradlew.bat -PwithDevTools :nova-devtools:stageCli\nnova create ExampleMod\ncd ExampleMod\nnova build\nnova test"
+      ]
+    ],
+    [
+      "documentation",
+      "mod-development",
+      "download"
+    ]
+  ],
+  "developers": [
+    "Developers",
+    "Work with the loader, compiler or Minecraft adapter.",
+    [
+      [
+        "Architecture",
+        "The compiler emits JVM classes. The launcher resolves Minecraft files and starts a child JVM. The runtime loads explicitly selected mods before the game main and the adapter supplies version-specific hooks."
+      ],
+      [
+        "Contribute evidence",
+        "Run the existing tests before proposing changes. Record the Minecraft version, Java version, OS and the smallest reproducible example for adapter reports."
+      ]
+    ],
+    [
+      "documentation",
+      "mod-development",
+      "community"
+    ]
+  ],
+  "mod-development": [
+    "Mod development",
+    "Start with a project directory containing nova.mod.json and src/main.nova.",
+    [
+      [
+        "Manifest and source",
+        "Use the same mod ID and version in the manifest and source declaration. The CLI validates dependencies across the directories passed to it."
+      ],
+      [
+        "From source to runtime",
+        "The build writes generated Java and classes under build/nova. Use the launcher with explicit project paths for game testing. The repository examples show a startup handler, an item declaration and a two-project dependency."
+      ],
+      [
+        "Preview boundaries",
+        "Compiler success verifies the generated classes. Test game events, registries and resources in the actual Minecraft client before claiming compatibility."
+      ]
+    ],
+    [
+      "getting-started",
+      "mods",
+      "compatibility"
+    ]
+  ],
+  "mods": [
+    "Discover mods",
+    "The NOVA mod catalog has no reviewed listings yet.",
+    [
+      [
+        "Try repository examples",
+        "Hello World shows startup logging. Content Example compiles an item declaration. Advanced Example demonstrates dependency ordering."
+      ],
+      [
+        "Catalog scope",
+        "A future listing can link to a maintainer’s project and checksummed releases. The website does not install mods."
+      ]
+    ],
+    [
+      "mod-development",
+      "community"
+    ]
+  ],
+  "compatibility": [
+    "Compatibility",
+    "The public development target is Minecraft: Java Edition 1.20.1 with Java 17.",
+    [
+      [
+        "Client scope",
+        "The supported evaluation path is the offline development client. See the repository compatibility matrix for evidence and its limits."
+      ],
+      [
+        "Other environments",
+        "Dedicated servers, online authentication, Realms, other Minecraft versions and other loaders are outside the verified compatibility scope."
+      ]
+    ],
+    [
+      "getting-started",
+      "platform-integration"
+    ]
+  ],
+  "roadmap": [
+    "Roadmap",
+    "Follow the work leading to the first stable release.",
+    [
+      [
+        "Current work",
+        "Document the loader and verify the Windows development path, examples and dependency metadata."
+      ],
+      [
+        "Next milestones",
+        "Expand real-client coverage, validate distributable artifacts and evaluate an installation and profile contract with distribution platforms."
+      ]
+    ],
+    [
+      "community",
+      "platform-integration"
+    ]
+  ],
+  "community": [
+    "Community",
+    "Help document, test and extend NOVA.",
+    [
+      [
+        "Players",
+        "Share reproducible compatibility findings with the game version, Java version and Nova version. Redact account details, paths and credentials from logs."
+      ],
+      [
+        "Developers and contributors",
+        "Build a sample mod, review the API boundaries and help verify behavior on the target game version. The repository includes contribution and community guidelines."
+      ]
+    ],
+    [
+      "contact",
+      "developers"
+    ]
+  ],
+  "faq": [
+    "Frequently asked questions",
+    "Answers for players and mod developers evaluating NOVA.",
+    [
+      [
+        "Is there a stable release?",
+        "NOVA is in development. This website describes source evaluation."
+      ],
+      [
+        "Does NOVA load existing Forge or Fabric mods?",
+        "NOVA uses its own manifest and runtime. Cross-loader compatibility has not been established."
+      ],
+      [
+        "Can I use Modrinth or CurseForge to install NOVA?",
+        "Platform evaluation materials are prepared. Official distribution and app support are unconfirmed."
+      ]
+    ],
+    [
+      "download",
+      "compatibility",
+      "platform-integration"
+    ]
+  ],
+  "contact": [
+    "Contact",
+    "Find the appropriate channel for project feedback.",
+    [
+      [
+        "Project and support",
+        "Use the source repository’s issue tracker when its public address is configured. For installation reports, include Java and Minecraft versions plus a short redacted log excerpt."
+      ],
+      [
+        "Security reports",
+        "Use a private repository reporting channel when the maintainer enables it. Keep credentials and security-sensitive details private."
+      ]
+    ],
+    [
+      "community",
+      "faq"
+    ]
+  ],
+  "platform-integration": [
+    "Platform integration",
+    "NOVA is preparing independent loader evaluation for Modrinth and CurseForge.",
+    [
+      [
+        "Modrinth",
+        "The public API provides a loader list and version metadata. NOVA needs confirmation of the eligibility, metadata and app installation process."
+      ],
+      [
+        "CurseForge",
+        "The app documents several Minecraft loader profiles. NOVA needs a platform decision covering its own profile, projects, files and modpacks."
+      ],
+      [
+        "Current distribution scope",
+        "The repository documents local source builds and examples. Official recognition and catalog availability remain unconfirmed."
+      ]
+    ],
+    [
+      "compatibility",
+      "download"
+    ]
+  ],
+  "it": [
+    "NOVA in italiano",
+    "Loader indipendente per Minecraft: Java Edition, attualmente in sviluppo.",
+    [
+      [
+        "Prova dal sorgente",
+        "Il percorso di sviluppo riguarda il client offline di Minecraft 1.20.1 con JDK 17. Parti dalla guida introduttiva e prova gli esempi del progetto."
+      ],
+      [
+        "Stato del progetto",
+        "Il sito non offre un download pubblico. Il supporto ufficiale di Modrinth e CurseForge non è confermato."
+      ]
+    ],
+    [
+      "getting-started",
+      "compatibility",
+      "community"
+    ]
+  ]
+}

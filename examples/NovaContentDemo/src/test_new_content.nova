@@ -1,0 +1,168 @@
+mod "novacontentdemo" {
+    name = "Nova Content Demo"
+    version = "1.0.0"
+}
+
+creative_tab nova_tab {
+    name = "nova_tab"
+    title = "Nova Content Demo"
+    icon = "ruby"
+}
+
+item ruby {
+    name = "Ruby"
+    texture = "novacontentdemo:item/ruby"
+    stack_size = 64
+    rarity = rare
+}
+
+block ruby_block {
+    name = "Block of Ruby"
+    texture = "novacontentdemo:block/ruby_block"
+    hardness = 5.0
+    resistance = 6.0
+    light_level = 0
+    sound_type = "metal"
+    map_color = "diamond"
+    creative_tab = "nova_tab"
+}
+
+block ruby_ore {
+    name = "Ruby Ore"
+    texture = "novacontentdemo:block/ruby_ore"
+    hardness = 3.0
+    resistance = 5.0
+    sound_type = "stone"
+    map_color = "red"
+    requires_correct_tool = true
+    creative_tab = "nova_tab"
+}
+
+// New content types for testing
+recipe ruby_block_from_ingots {
+    type = crafting_shaped
+    pattern = "[\"###\", \"###\", \"###\"]"
+    key = "{\"#\": \"ruby\"}"
+    result = "ruby_block"
+    count = 1
+}
+
+recipe ruby_from_block {
+    type = crafting_shapeless
+    ingredients = "[\"ruby_block\"]"
+    result = "ruby"
+    count = 9
+}
+
+recipe ruby_ore_smelting {
+    type = smelting
+    ingredients = "[\"ruby_ore\"]"
+    result = "ruby"
+    experience = 1.0
+    cooking_time = 200
+}
+
+entity ruby_golem {
+    name = "Ruby Golem"
+    texture = "novacontentdemo:entity/ruby_golem"
+    width = 1.4
+    height = 2.7
+    category = creature
+    spawn_egg_color = "FF0000"
+    spawn_egg_spots = "FFFFFF"
+}
+
+block_entity ruby_chest {
+    name = "Ruby Chest"
+    block = "ruby_block"
+}
+
+loot_table ruby_ore_drops {
+    type = "block"
+    entries = "[{\"type\":\"minecraft:item\",\"name\":\"novacontentdemo:ruby\",\"functions\":[{\"function\":\"minecraft:set_count\",\"count\":{\"min\":1,\"max\":3}}]}]"
+}
+
+tag ruby_blocks {
+    type = "block"
+    values = "[\"novacontentdemo:ruby_block\", \"novacontentdemo:ruby_ore\"]"
+}
+
+fluid liquid_ruby {
+    name = "Liquid Ruby"
+    texture_still = "novacontentdemo:block/liquid_ruby_still"
+    texture_flowing = "novacontentdemo:block/liquid_ruby_flow"
+    color = "FF0000"
+    bucket_color = "FF0000"
+    viscosity = 1500
+    density = 2000
+    luminosity = 5
+    is_source = true
+}
+
+particle ruby_sparkle {
+    name = "Ruby Sparkle"
+    texture = "novacontentdemo:particle/ruby_sparkle"
+    type = animated
+}
+
+sound ruby_chime {
+    name = "Ruby Chime"
+    category = ambient
+    sound_file = "novacontentdemo:ruby_chime"
+    volume = 0.5
+    pitch = 1.2
+}
+
+dimension ruby_dimension {
+    name = "Ruby Dimension"
+    type = custom
+    ambient_light = 0.3
+    has_sky_light = true
+    has_ceiling = false
+    ultrawarm = false
+    natural = true
+    coordinate_scale = 1.0
+    piglin_safe = true
+    bed_works = true
+    respawn_anchor_works = false
+    has_raids = false
+    logical_height = 256
+    infiniburn = ""
+    effects = overworld
+}
+
+biome ruby_fields {
+    name = "Ruby Fields"
+    temperature = 0.8
+    downfall = 0.4
+    category = plains
+    depth = 0.1
+    scale = 0.2
+    surface_builder = "minecraft:overworld"
+}
+
+effect ruby_power {
+    name = "Ruby Power"
+    color = "FF0000"
+    instant = false
+    beneficial = true
+    display_name = "Ruby Power"
+}
+
+enchantment ruby_fortune {
+    name = "Ruby Fortune"
+    type = digger
+    max_level = 3
+    min_cost = 15
+    max_cost = 45
+    anvil_cost = 2
+    supported_items = "minecraft:pickaxes"
+}
+
+on game_start() {
+    log("NOVA-MOD-LOADED novacontentdemo: Nova Content Demo loaded successfully")
+}
+
+on game_stop() {
+    log("NOVA-MOD-STOPPING novacontentdemo")
+}

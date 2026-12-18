@@ -1,0 +1,19 @@
+// NOVA "basic" template.
+//
+// The smallest mod that compiles with `nova build <dir>` and loads in a
+// running client. The mod id below is replaced by NOVA Studio with the
+// project id when the project is generated.
+
+mod "nova_starter" {
+    name = "Nova Starter"
+    version = "1.0.0"
+}
+
+// Fired by the Nova launcher right before Minecraft's own main() runs.
+on game_start() {
+    log("NOVA-MOD-LOADED nova_starter: hello from NOVA")
+}
+
+on player_join(player) {
+    player.send_message("Welcome to " + player.name + "!")
+}

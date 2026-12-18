@@ -1,0 +1,10 @@
+mod "consumer" {
+    name = "Consumer"
+    version = "0.3.0"
+}
+
+on tick(n) {
+    if n == 1 {
+        log("consumer loaded after core_lib")
+    }
+}

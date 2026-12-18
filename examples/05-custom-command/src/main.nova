@@ -1,0 +1,13 @@
+mod "heal_mod" {
+    name = "Heal Mod"
+    version = "1.0.0"
+}
+
+command "heal" {
+    description = "Ripristina la salute del giocatore"
+
+    execute(player) {
+        player.heal(20)
+        player.send_message("Salute ripristinata")
+    }
+}

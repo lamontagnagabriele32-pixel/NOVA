@@ -1,0 +1,32 @@
+[package]
+name = "nova-studio-gui"
+version = "0.1.0"
+edition = "2021"
+description = "GUI components for NOVA Studio using egui"
+
+[dependencies]
+nova-studio-core = { path = "../nova-studio-core" }
+nova-studio-editor = { path = "../nova-studio-editor" }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+directories = { workspace = true }
+walkdir = { workspace = true }
+notify = { workspace = true }
+regex = { workspace = true }
+futures = { workspace = true }
+async-trait = { workspace = true }
+
+egui = { workspace = true }
+egui_extras = { workspace = true }
+eframe = { workspace = true }
+syntect = { workspace = true }
+pulldown_cmark = { workspace = true }
+open = { workspace = true }
+lsp-types = { workspace = true }
+portable-pty = { workspace = true }

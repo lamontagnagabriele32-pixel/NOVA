@@ -1,0 +1,10 @@
+mod "core_lib" {
+    name = "Core Lib"
+    version = "1.2.0"
+}
+
+on tick(n) {
+    if n == 1 {
+        log("core_lib loaded first")
+    }
+}

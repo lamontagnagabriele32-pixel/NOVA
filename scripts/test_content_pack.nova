@@ -1,0 +1,167 @@
+mod "contentpacktest" {
+    name = "Content Pack Test"
+    version = "1.0.0"
+}
+
+creative_tab test_tab {
+    name = "test_tab"
+    title = "Content Pack Test"
+    icon = "ruby"
+}
+
+item ruby {
+    name = "Ruby"
+    texture = "contentpacktest:item/ruby"
+    stack_size = 64
+    rarity = rare
+}
+
+block ruby_block {
+    name = "Block of Ruby"
+    texture = "contentpacktest:block/ruby_block"
+    hardness = 5.0
+    resistance = 6.0
+    sound_type = "metal"
+    map_color = "diamond"
+    creative_tab = "test_tab"
+}
+
+// Recipe content type
+recipe ruby_block_from_ingots {
+    type = crafting_shaped
+    pattern = "[\"###\", \"###\", \"###\"]"
+    key = "{\"#\": \"ruby\"}"
+    result = "ruby_block"
+    count = 1
+}
+
+recipe ruby_from_block {
+    type = crafting_shapeless
+    ingredients = "[\"ruby_block\"]"
+    result = "ruby"
+    count = 9
+}
+
+// Entity content type
+entity ruby_golem {
+    name = "Ruby Golem"
+    texture = "contentpacktest:entity/ruby_golem"
+    width = 1.4
+    height = 2.7
+    category = creature
+    spawn_egg_color = "FF0000"
+    spawn_egg_spots = "FFFFFF"
+}
+
+// Block Entity content type
+block_entity ruby_chest {
+    name = "Ruby Chest"
+    block = "ruby_block"
+}
+
+// Loot Table content type
+loot_table ruby_ore_drops {
+    type = "block"
+    entries = "[{\"type\":\"minecraft:item\",\"name\":\"contentpacktest:ruby\",\"functions\":[{\"function\":\"minecraft:set_count\",\"count\":{\"min\":1,\"max\":3}}]}]"
+}
+
+// Tag content type
+tag ruby_blocks {
+    type = "block"
+    values = "[\"contentpacktest:ruby_block\", \"contentpacktest:ruby_ore\"]"
+}
+
+// Fluid content type
+fluid liquid_ruby {
+    name = "Liquid Ruby"
+    texture_still = "contentpacktest:block/liquid_ruby_still"
+    texture_flowing = "contentpacktest:block/liquid_ruby_flow"
+    color = "FF0000"
+    bucket_color = "FF0000"
+    viscosity = 1500
+    density = 2000
+    luminosity = 5
+    is_source = true
+}
+
+// Particle content type
+particle ruby_sparkle {
+    name = "Ruby Sparkle"
+    texture = "contentpacktest:particle/ruby_sparkle"
+    type = animated
+}
+
+// Sound content type
+sound ruby_chime {
+    name = "Ruby Chime"
+    category = ambient
+    sound_file = "contentpacktest:ruby_chime"
+    volume = 0.5
+    pitch = 1.2
+}
+
+// Dimension content type
+dimension ruby_dimension {
+    name = "Ruby Dimension"
+    type = custom
+    ambient_light = 0.3
+    has_sky_light = true
+    has_ceiling = false
+    ultrawarm = false
+    natural = true
+    coordinate_scale = 1.0
+    piglin_safe = true
+    bed_works = true
+    respawn_anchor_works = false
+    has_raids = false
+    logical_height = 256
+    infiniburn = ""
+    effects = overworld
+}
+
+// Biome content type
+biome ruby_fields {
+    name = "Ruby Fields"
+    temperature = 0.8
+    downfall = 0.4
+    category = plains
+    depth = 0.1
+    scale = 0.2
+    surface_builder = "minecraft:overworld"
+}
+
+// Effect content type
+effect ruby_power {
+    name = "Ruby Power"
+    color = "FF0000"
+    instant = false
+    beneficial = true
+    display_name = "Ruby Power"
+}
+
+// Enchantment content type
+enchantment ruby_fortune {
+    name = "Ruby Fortune"
+    type = digger
+    max_level = 3
+    min_cost = 15
+    max_cost = 45
+    anvil_cost = 2
+    supported_items = "minecraft:pickaxes"
+}
+
+// Food item (food properties handled in Java)
+item ruby_apple {
+    name = "Ruby Apple"
+    texture = "contentpacktest:item/ruby_apple"
+    stack_size = 64
+    rarity = uncommon
+}
+
+on game_start() {
+    log("NOVA-MOD-LOADED contentpacktest: Content Pack Test loaded successfully")
+}
+
+on game_stop() {
+    log("NOVA-MOD-STOPPING contentpacktest")
+}

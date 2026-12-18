@@ -1,0 +1,32 @@
+{
+  "_comment": "SYNTHETIC FIXTURE written by hand to mirror the structure of Mojang's 1.20.1 version JSON. Hashes/URLs are fake. It is NOT a copy of Mojang's file.",
+  "id": "1.20.1", "type": "release", "mainClass": "net.minecraft.client.main.Main",
+  "javaVersion": { "component": "java-runtime-gamma", "majorVersion": 17 },
+  "assets": "5",
+  "assetIndex": { "id": "5", "sha1": "1111111111111111111111111111111111111111", "size": 10, "url": "https://piston-meta.mojang.com/v1/packages/x/5.json" },
+  "downloads": { "client": { "sha1": "2222222222222222222222222222222222222222", "size": 20, "url": "https://piston-data.mojang.com/v1/objects/x/client.jar" } },
+  "arguments": {
+    "game": [
+      "--username", "${auth_player_name}", "--version", "${version_name}", "--gameDir", "${game_directory}",
+      "--assetsDir", "${assets_root}", "--assetIndex", "${assets_index_name}", "--uuid", "${auth_uuid}",
+      "--accessToken", "${auth_access_token}", "--clientId", "${clientid}", "--xuid", "${auth_xuid}",
+      "--userType", "${user_type}", "--versionType", "${version_type}",
+      { "rules": [ { "action": "allow", "features": { "is_demo_user": true } } ], "value": "--demo" },
+      { "rules": [ { "action": "allow", "features": { "has_custom_resolution": true } } ], "value": [ "--width", "${resolution_width}", "--height", "${resolution_height}" ] }
+    ],
+    "jvm": [
+      { "rules": [ { "action": "allow", "os": { "name": "osx" } } ], "value": [ "-XstartOnFirstThread" ] },
+      { "rules": [ { "action": "allow", "os": { "name": "windows" } } ], "value": "-XX:HeapDumpPath=MojangTricksIntelDriversForPerformance_javaw.exe_minecraft.exe.heapdump" },
+      "-Djava.library.path=${natives_directory}", "-Dminecraft.launcher.brand=${launcher_name}",
+      "-Dminecraft.launcher.version=${launcher_version}", "-cp", "${classpath}"
+    ]
+  },
+  "libraries": [
+    { "name": "com.mojang:logging:1.1.1", "downloads": { "artifact": { "path": "com/mojang/logging/1.1.1/logging-1.1.1.jar", "sha1": "3333333333333333333333333333333333333333", "size": 5, "url": "https://libraries.minecraft.net/com/mojang/logging/1.1.1/logging-1.1.1.jar" } } },
+    { "name": "org.lwjgl:lwjgl:3.3.1", "downloads": { "artifact": { "path": "org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar", "sha1": "4444444444444444444444444444444444444444", "size": 5, "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1.jar" } } },
+    { "name": "org.lwjgl:lwjgl:3.3.1:natives-linux", "rules": [ { "action": "allow", "os": { "name": "linux" } } ], "downloads": { "artifact": { "path": "org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar", "sha1": "5555555555555555555555555555555555555555", "size": 5, "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-linux.jar" } } },
+    { "name": "org.lwjgl:lwjgl:3.3.1:natives-windows", "rules": [ { "action": "allow", "os": { "name": "windows" } } ], "downloads": { "artifact": { "path": "org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-windows.jar", "sha1": "6666666666666666666666666666666666666666", "size": 5, "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-windows.jar" } } },
+    { "name": "org.lwjgl:lwjgl:3.3.1:natives-macos", "rules": [ { "action": "allow", "os": { "name": "osx" } } ], "downloads": { "artifact": { "path": "org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-macos.jar", "sha1": "7777777777777777777777777777777777777777", "size": 5, "url": "https://libraries.minecraft.net/org/lwjgl/lwjgl/3.3.1/lwjgl-3.3.1-natives-macos.jar" } } },
+    { "name": "x:only-not-windows:1", "rules": [ { "action": "allow" }, { "action": "disallow", "os": { "name": "windows" } } ], "downloads": { "artifact": { "path": "x/only-not-windows/1/a.jar", "sha1": "8888888888888888888888888888888888888888", "size": 5, "url": "https://libraries.minecraft.net/x/a.jar" } } }
+  ]
+}

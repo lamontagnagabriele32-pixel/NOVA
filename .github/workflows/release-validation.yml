@@ -1,0 +1,30 @@
+name: Release candidate validation
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'examples/**'
+      - 'scripts/launch-artifacts.py'
+      - 'PUBLIC_LAUNCH/RELEASE_PREPARATION/**'
+      - '.github/workflows/release-validation.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+      - run: pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/verify-examples.ps1
+      - run: python scripts/launch-artifacts.py

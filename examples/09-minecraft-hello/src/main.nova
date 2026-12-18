@@ -1,0 +1,44 @@
+mod "mc_hello" {
+    name = "Minecraft Hello"
+    version = "1.0.0"
+}
+
+// Fired by the Nova launcher in the same JVM, right before Minecraft's own main() runs.
+on game_start() {
+    log("NOVA-MOD-LOADED mc_hello: hello from a mod compiled by the Nova compiler")
+}
+
+on game_stop() {
+    log("NOVA-MOD-STOPPING mc_hello")
+}
+
+// Test event handlers
+on tick(n) {
+    if n == 1 {
+        log("First tick in Minecraft!")
+    }
+}
+
+on player_join(player) {
+    player.send_message("Welcome, " + player.name + "!")
+    log("Player joined: " + player.name)
+}
+
+on block_break(player, pos) {
+    log(player.name + " broke block at " + pos.x + "," + pos.y + "," + pos.z)
+}
+
+on block_place(event, player) {
+    var blockName = event.block_id
+    var pos = event.pos
+    log(player.name + " placed " + blockName + " at " + pos.x + "," + pos.y + "," + pos.z)
+}
+
+command "test_event" {
+    description = "Test event handlers"
+    execute(player) {
+        player.send_message("Test event command executed!")
+        player.heal(5.0)
+        log("Test command run by " + player.name)
+    }
+}

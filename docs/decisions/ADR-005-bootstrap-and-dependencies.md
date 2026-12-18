@@ -1,0 +1,4 @@
+# ADR-005 — Bootstrap in-process senza loader di terzi, zero dipendenze nuove
+**Contesto:** milestone "First Real Minecraft Client". Ambiente di sviluppo senza rete, Java 17, Minecraft, display.
+**Decisione:** (1) il JVM del gioco parte da `GameMain` e chiama il `main` reale di Minecraft: nessuna trasformazione bytecode ora, perché ASM e i mappings non erano acquisibili/verificabili e un hook senza test sarebbe speculativo; (2) le mod si compilano nel JDK dello sviluppatore, il gioco carica classi precompilate (il JRE Mojang non ha `jdk.compiler`); (3) download solo da host Mojang in allow-list, HTTPS, SHA-1+size, niente redirect; (4) watchdog del padre contro processi orfani; (5) nessuna nuova dipendenza esterna.
+**Conseguenze:** gli eventi in-game reali (tick, giocatori) e il live reload in Minecraft richiedono un'ulteriore ADR su ASM/mappings. Il parser del JSON è provato solo su fixture sintetica: rischio da chiudere al primo avvio reale.

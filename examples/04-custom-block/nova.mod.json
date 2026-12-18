@@ -1,0 +1,7 @@
+{
+  "id": "ruby_blocks",
+  "version": "1.0.0",
+  "novaVersion": "0.1.0",
+  "main": "src/main.nova",
+  "dependencies": []
+}

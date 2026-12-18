@@ -1,0 +1,8 @@
+mod "advanced_example" {
+    name = "Advanced Example"
+    version = "1.0.0"
+}
+
+on game_start() {
+    log("Advanced example initialized")
+}

@@ -1,0 +1,6 @@
+compiler:dev.nova.compiler.CompilerTests:nova-compiler/src/test/java
+runtime:dev.nova.runtime.RuntimeTests:nova-runtime/src/test/java
+integration:dev.nova.integration.IntegrationTests:integration-tests/src/test/java
+launcher:dev.nova.launcher.LauncherTests:nova-launcher/src/test/java
+launch-plumbing:dev.nova.integration.LaunchPlumbingTests:integration-tests/src/test/java
+official-cli:dev.nova.integration.NovaCliTests:integration-tests/src/test/java

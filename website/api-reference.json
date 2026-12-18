@@ -1,0 +1,1385 @@
+[
+  {
+    "name": "BlockEvent",
+    "qualifiedName": "dev.nova.api.BlockEvent",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/BlockEvent.java",
+    "docs": "Block-related events.",
+    "members": [
+      {
+        "name": "BlockEvent",
+        "signature": "BlockEvent(java.lang.String name, dev.nova.api.BlockPos pos, java.lang.String blockId)",
+        "docs": ""
+      },
+      {
+        "name": "pos",
+        "signature": "dev.nova.api.BlockPos pos()",
+        "docs": ""
+      },
+      {
+        "name": "blockId",
+        "signature": "java.lang.String blockId()",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "BlockPos",
+    "qualifiedName": "dev.nova.api.BlockPos",
+    "kind": "record",
+    "source": "nova-api/src/main/java/dev/nova/api/BlockPos.java",
+    "docs": "Block position helper.",
+    "members": [
+      {
+        "name": "x",
+        "signature": "int x",
+        "docs": ""
+      },
+      {
+        "name": "y",
+        "signature": "int y",
+        "docs": ""
+      },
+      {
+        "name": "z",
+        "signature": "int z",
+        "docs": ""
+      },
+      {
+        "name": "BlockPos",
+        "signature": "BlockPos(int x, int y, int z)",
+        "docs": ""
+      },
+      {
+        "name": "offset",
+        "signature": "dev.nova.api.BlockPos offset(int dx, int dy, int dz)",
+        "docs": ""
+      },
+      {
+        "name": "toString",
+        "signature": "java.lang.String toString()",
+        "docs": ""
+      },
+      {
+        "name": "hashCode",
+        "signature": "int hashCode()",
+        "docs": ""
+      },
+      {
+        "name": "equals",
+        "signature": "boolean equals(java.lang.Object o)",
+        "docs": ""
+      },
+      {
+        "name": "x",
+        "signature": "int x()",
+        "docs": ""
+      },
+      {
+        "name": "y",
+        "signature": "int y()",
+        "docs": ""
+      },
+      {
+        "name": "z",
+        "signature": "int z()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "ChatEvent",
+    "qualifiedName": "dev.nova.api.ChatEvent",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ChatEvent.java",
+    "docs": "Chat events.",
+    "members": [
+      {
+        "name": "ChatEvent",
+        "signature": "ChatEvent(java.lang.String name, dev.nova.api.NovaPlayer player, java.lang.String message)",
+        "docs": ""
+      },
+      {
+        "name": "player",
+        "signature": "dev.nova.api.NovaPlayer player()",
+        "docs": ""
+      },
+      {
+        "name": "message",
+        "signature": "java.lang.String message()",
+        "docs": ""
+      },
+      {
+        "name": "modifiedMessage",
+        "signature": "java.lang.String modifiedMessage()",
+        "docs": ""
+      },
+      {
+        "name": "setModifiedMessage",
+        "signature": "void setModifiedMessage(java.lang.String msg)",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "ContentPack",
+    "qualifiedName": "dev.nova.api.ContentPack",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ContentPack.java",
+    "docs": "A Content Pack is a collection of content definitions (items, blocks, entities, etc.)\n that can be loaded dynamically at runtime without requiring a full mod restart.\n Content Packs are versioned and can have dependencies on other content packs.",
+    "members": [
+      {
+        "name": "ContentPack",
+        "signature": "ContentPack(java.lang.String id, java.lang.String name, dev.nova.api.Version version, java.lang.String description, java.util.List<java.lang.String> dependencies, java.util.Map<java.lang.String,dev.nova.api.ContentPack.ContentEntry> entries)",
+        "docs": ""
+      },
+      {
+        "name": "id",
+        "signature": "java.lang.String id()",
+        "docs": ""
+      },
+      {
+        "name": "name",
+        "signature": "java.lang.String name()",
+        "docs": ""
+      },
+      {
+        "name": "version",
+        "signature": "dev.nova.api.Version version()",
+        "docs": ""
+      },
+      {
+        "name": "description",
+        "signature": "java.lang.String description()",
+        "docs": ""
+      },
+      {
+        "name": "dependencies",
+        "signature": "java.util.List<java.lang.String> dependencies()",
+        "docs": ""
+      },
+      {
+        "name": "entries",
+        "signature": "java.util.Map<java.lang.String,dev.nova.api.ContentPack.ContentEntry> entries()",
+        "docs": ""
+      },
+      {
+        "name": "builder",
+        "signature": "static dev.nova.api.ContentPack.Builder builder()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "content descriptors retain values and operation order",
+    "example": "Version v = Version.parse(\"1.2.0\");\nvar pack = ContentPack.builder().id(\"gems\").name(\"Gems\").version(v)\n        .description(\"A test pack\").dependency(\"base\")\n        .entry(\"item\", \"ruby\", Map.of(\"name\", \"Ruby\")).build();\neq(\"Ruby\", pack.entries().get(\"ruby\").properties().get(\"name\"));\neq(List.of(\"base\"), pack.dependencies());\nvar patch = ContentUpdate.builder().id(\"polish\").version(v).targetPackId(pack.id())\n        .add(\"item\", \"opal\", Map.of()).modify(\"item\", \"ruby\", Map.of(\"name\",\"Gem\"))\n        .remove(\"item\", \"opal\").build();\neq(ContentUpdate.UpdateOperation.Type.MODIFY, patch.operations().get(1).type());\neq(\"ruby\", patch.operations().get(1).entryId());\nthrowsEx(IllegalArgumentException.class, () -> ContentPack.builder().build());\nthrowsEx(IllegalArgumentException.class, () -> ContentUpdate.builder().build());"
+  },
+  {
+    "name": "Builder",
+    "qualifiedName": "dev.nova.api.ContentPack.Builder",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ContentPack.java",
+    "docs": "Builder for creating ContentPacks programmatically.",
+    "members": [
+      {
+        "name": "Builder",
+        "signature": "Builder()",
+        "docs": ""
+      },
+      {
+        "name": "id",
+        "signature": "dev.nova.api.ContentPack.Builder id(java.lang.String id)",
+        "docs": ""
+      },
+      {
+        "name": "name",
+        "signature": "dev.nova.api.ContentPack.Builder name(java.lang.String name)",
+        "docs": ""
+      },
+      {
+        "name": "version",
+        "signature": "dev.nova.api.ContentPack.Builder version(dev.nova.api.Version version)",
+        "docs": ""
+      },
+      {
+        "name": "description",
+        "signature": "dev.nova.api.ContentPack.Builder description(java.lang.String description)",
+        "docs": ""
+      },
+      {
+        "name": "dependency",
+        "signature": "dev.nova.api.ContentPack.Builder dependency(java.lang.String dependency)",
+        "docs": ""
+      },
+      {
+        "name": "entry",
+        "signature": "dev.nova.api.ContentPack.Builder entry(java.lang.String type, java.lang.String id, java.util.Map<java.lang.String,java.lang.Object> properties)",
+        "docs": ""
+      },
+      {
+        "name": "build",
+        "signature": "dev.nova.api.ContentPack build()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "content descriptors retain values and operation order",
+    "example": "Version v = Version.parse(\"1.2.0\");\nvar pack = ContentPack.builder().id(\"gems\").name(\"Gems\").version(v)\n        .description(\"A test pack\").dependency(\"base\")\n        .entry(\"item\", \"ruby\", Map.of(\"name\", \"Ruby\")).build();\neq(\"Ruby\", pack.entries().get(\"ruby\").properties().get(\"name\"));\neq(List.of(\"base\"), pack.dependencies());\nvar patch = ContentUpdate.builder().id(\"polish\").version(v).targetPackId(pack.id())\n        .add(\"item\", \"opal\", Map.of()).modify(\"item\", \"ruby\", Map.of(\"name\",\"Gem\"))\n        .remove(\"item\", \"opal\").build();\neq(ContentUpdate.UpdateOperation.Type.MODIFY, patch.operations().get(1).type());\neq(\"ruby\", patch.operations().get(1).entryId());\nthrowsEx(IllegalArgumentException.class, () -> ContentPack.builder().build());\nthrowsEx(IllegalArgumentException.class, () -> ContentUpdate.builder().build());"
+  },
+  {
+    "name": "ContentEntry",
+    "qualifiedName": "dev.nova.api.ContentPack.ContentEntry",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ContentPack.java",
+    "docs": "A single content entry within a Content Pack.",
+    "members": [
+      {
+        "name": "ContentEntry",
+        "signature": "ContentEntry(java.lang.String type, java.lang.String id, java.util.Map<java.lang.String,java.lang.Object> properties)",
+        "docs": ""
+      },
+      {
+        "name": "type",
+        "signature": "java.lang.String type()",
+        "docs": ""
+      },
+      {
+        "name": "id",
+        "signature": "java.lang.String id()",
+        "docs": ""
+      },
+      {
+        "name": "properties",
+        "signature": "java.util.Map<java.lang.String,java.lang.Object> properties()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "content descriptors retain values and operation order",
+    "example": "Version v = Version.parse(\"1.2.0\");\nvar pack = ContentPack.builder().id(\"gems\").name(\"Gems\").version(v)\n        .description(\"A test pack\").dependency(\"base\")\n        .entry(\"item\", \"ruby\", Map.of(\"name\", \"Ruby\")).build();\neq(\"Ruby\", pack.entries().get(\"ruby\").properties().get(\"name\"));\neq(List.of(\"base\"), pack.dependencies());\nvar patch = ContentUpdate.builder().id(\"polish\").version(v).targetPackId(pack.id())\n        .add(\"item\", \"opal\", Map.of()).modify(\"item\", \"ruby\", Map.of(\"name\",\"Gem\"))\n        .remove(\"item\", \"opal\").build();\neq(ContentUpdate.UpdateOperation.Type.MODIFY, patch.operations().get(1).type());\neq(\"ruby\", patch.operations().get(1).entryId());\nthrowsEx(IllegalArgumentException.class, () -> ContentPack.builder().build());\nthrowsEx(IllegalArgumentException.class, () -> ContentUpdate.builder().build());"
+  },
+  {
+    "name": "ContentUpdate",
+    "qualifiedName": "dev.nova.api.ContentUpdate",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ContentUpdate.java",
+    "docs": "A Content Update is a patch to existing content or addition of new content\n that can be applied at runtime. Unlike Content Packs, updates are incremental\n and can modify existing content entries.",
+    "members": [
+      {
+        "name": "ContentUpdate",
+        "signature": "ContentUpdate(java.lang.String id, java.lang.String targetPackId, dev.nova.api.Version version, java.lang.String description, java.util.List<dev.nova.api.ContentUpdate.UpdateOperation> operations)",
+        "docs": ""
+      },
+      {
+        "name": "id",
+        "signature": "java.lang.String id()",
+        "docs": ""
+      },
+      {
+        "name": "targetPackId",
+        "signature": "java.lang.String targetPackId()",
+        "docs": ""
+      },
+      {
+        "name": "version",
+        "signature": "dev.nova.api.Version version()",
+        "docs": ""
+      },
+      {
+        "name": "description",
+        "signature": "java.lang.String description()",
+        "docs": ""
+      },
+      {
+        "name": "operations",
+        "signature": "java.util.List<dev.nova.api.ContentUpdate.UpdateOperation> operations()",
+        "docs": ""
+      },
+      {
+        "name": "builder",
+        "signature": "static dev.nova.api.ContentUpdate.Builder builder()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "content descriptors retain values and operation order",
+    "example": "Version v = Version.parse(\"1.2.0\");\nvar pack = ContentPack.builder().id(\"gems\").name(\"Gems\").version(v)\n        .description(\"A test pack\").dependency(\"base\")\n        .entry(\"item\", \"ruby\", Map.of(\"name\", \"Ruby\")).build();\neq(\"Ruby\", pack.entries().get(\"ruby\").properties().get(\"name\"));\neq(List.of(\"base\"), pack.dependencies());\nvar patch = ContentUpdate.builder().id(\"polish\").version(v).targetPackId(pack.id())\n        .add(\"item\", \"opal\", Map.of()).modify(\"item\", \"ruby\", Map.of(\"name\",\"Gem\"))\n        .remove(\"item\", \"opal\").build();\neq(ContentUpdate.UpdateOperation.Type.MODIFY, patch.operations().get(1).type());\neq(\"ruby\", patch.operations().get(1).entryId());\nthrowsEx(IllegalArgumentException.class, () -> ContentPack.builder().build());\nthrowsEx(IllegalArgumentException.class, () -> ContentUpdate.builder().build());"
+  },
+  {
+    "name": "Builder",
+    "qualifiedName": "dev.nova.api.ContentUpdate.Builder",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ContentUpdate.java",
+    "docs": "Builder for creating ContentUpdates programmatically.",
+    "members": [
+      {
+        "name": "Builder",
+        "signature": "Builder()",
+        "docs": ""
+      },
+      {
+        "name": "id",
+        "signature": "dev.nova.api.ContentUpdate.Builder id(java.lang.String id)",
+        "docs": ""
+      },
+      {
+        "name": "targetPackId",
+        "signature": "dev.nova.api.ContentUpdate.Builder targetPackId(java.lang.String targetPackId)",
+        "docs": ""
+      },
+      {
+        "name": "version",
+        "signature": "dev.nova.api.ContentUpdate.Builder version(dev.nova.api.Version version)",
+        "docs": ""
+      },
+      {
+        "name": "description",
+        "signature": "dev.nova.api.ContentUpdate.Builder description(java.lang.String description)",
+        "docs": ""
+      },
+      {
+        "name": "add",
+        "signature": "dev.nova.api.ContentUpdate.Builder add(java.lang.String contentType, java.lang.String entryId, java.util.Map<java.lang.String,java.lang.Object> properties)",
+        "docs": ""
+      },
+      {
+        "name": "modify",
+        "signature": "dev.nova.api.ContentUpdate.Builder modify(java.lang.String contentType, java.lang.String entryId, java.util.Map<java.lang.String,java.lang.Object> properties)",
+        "docs": ""
+      },
+      {
+        "name": "remove",
+        "signature": "dev.nova.api.ContentUpdate.Builder remove(java.lang.String contentType, java.lang.String entryId)",
+        "docs": ""
+      },
+      {
+        "name": "build",
+        "signature": "dev.nova.api.ContentUpdate build()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "content descriptors retain values and operation order",
+    "example": "Version v = Version.parse(\"1.2.0\");\nvar pack = ContentPack.builder().id(\"gems\").name(\"Gems\").version(v)\n        .description(\"A test pack\").dependency(\"base\")\n        .entry(\"item\", \"ruby\", Map.of(\"name\", \"Ruby\")).build();\neq(\"Ruby\", pack.entries().get(\"ruby\").properties().get(\"name\"));\neq(List.of(\"base\"), pack.dependencies());\nvar patch = ContentUpdate.builder().id(\"polish\").version(v).targetPackId(pack.id())\n        .add(\"item\", \"opal\", Map.of()).modify(\"item\", \"ruby\", Map.of(\"name\",\"Gem\"))\n        .remove(\"item\", \"opal\").build();\neq(ContentUpdate.UpdateOperation.Type.MODIFY, patch.operations().get(1).type());\neq(\"ruby\", patch.operations().get(1).entryId());\nthrowsEx(IllegalArgumentException.class, () -> ContentPack.builder().build());\nthrowsEx(IllegalArgumentException.class, () -> ContentUpdate.builder().build());"
+  },
+  {
+    "name": "UpdateOperation",
+    "qualifiedName": "dev.nova.api.ContentUpdate.UpdateOperation",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ContentUpdate.java",
+    "docs": "An update operation: add, modify, or remove a content entry.",
+    "members": [
+      {
+        "name": "add",
+        "signature": "static dev.nova.api.ContentUpdate.UpdateOperation add(java.lang.String contentType, java.lang.String entryId, java.util.Map<java.lang.String,java.lang.Object> properties)",
+        "docs": ""
+      },
+      {
+        "name": "modify",
+        "signature": "static dev.nova.api.ContentUpdate.UpdateOperation modify(java.lang.String contentType, java.lang.String entryId, java.util.Map<java.lang.String,java.lang.Object> properties)",
+        "docs": ""
+      },
+      {
+        "name": "remove",
+        "signature": "static dev.nova.api.ContentUpdate.UpdateOperation remove(java.lang.String contentType, java.lang.String entryId)",
+        "docs": ""
+      },
+      {
+        "name": "type",
+        "signature": "dev.nova.api.ContentUpdate.UpdateOperation.Type type()",
+        "docs": ""
+      },
+      {
+        "name": "contentType",
+        "signature": "java.lang.String contentType()",
+        "docs": ""
+      },
+      {
+        "name": "entryId",
+        "signature": "java.lang.String entryId()",
+        "docs": ""
+      },
+      {
+        "name": "properties",
+        "signature": "java.util.Map<java.lang.String,java.lang.Object> properties()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "content descriptors retain values and operation order",
+    "example": "Version v = Version.parse(\"1.2.0\");\nvar pack = ContentPack.builder().id(\"gems\").name(\"Gems\").version(v)\n        .description(\"A test pack\").dependency(\"base\")\n        .entry(\"item\", \"ruby\", Map.of(\"name\", \"Ruby\")).build();\neq(\"Ruby\", pack.entries().get(\"ruby\").properties().get(\"name\"));\neq(List.of(\"base\"), pack.dependencies());\nvar patch = ContentUpdate.builder().id(\"polish\").version(v).targetPackId(pack.id())\n        .add(\"item\", \"opal\", Map.of()).modify(\"item\", \"ruby\", Map.of(\"name\",\"Gem\"))\n        .remove(\"item\", \"opal\").build();\neq(ContentUpdate.UpdateOperation.Type.MODIFY, patch.operations().get(1).type());\neq(\"ruby\", patch.operations().get(1).entryId());\nthrowsEx(IllegalArgumentException.class, () -> ContentPack.builder().build());\nthrowsEx(IllegalArgumentException.class, () -> ContentUpdate.builder().build());"
+  },
+  {
+    "name": "Type",
+    "qualifiedName": "dev.nova.api.ContentUpdate.UpdateOperation.Type",
+    "kind": "enum",
+    "source": "nova-api/src/main/java/dev/nova/api/ContentUpdate.java",
+    "docs": "",
+    "members": [
+      {
+        "name": "values",
+        "signature": "static dev.nova.api.ContentUpdate.UpdateOperation.Type[] values()",
+        "docs": ""
+      },
+      {
+        "name": "valueOf",
+        "signature": "static dev.nova.api.ContentUpdate.UpdateOperation.Type valueOf(java.lang.String name)",
+        "docs": ""
+      },
+      {
+        "name": "ADD",
+        "signature": "dev.nova.api.ContentUpdate.UpdateOperation.Type ADD",
+        "docs": ""
+      },
+      {
+        "name": "MODIFY",
+        "signature": "dev.nova.api.ContentUpdate.UpdateOperation.Type MODIFY",
+        "docs": ""
+      },
+      {
+        "name": "REMOVE",
+        "signature": "dev.nova.api.ContentUpdate.UpdateOperation.Type REMOVE",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "content descriptors retain values and operation order",
+    "example": "Version v = Version.parse(\"1.2.0\");\nvar pack = ContentPack.builder().id(\"gems\").name(\"Gems\").version(v)\n        .description(\"A test pack\").dependency(\"base\")\n        .entry(\"item\", \"ruby\", Map.of(\"name\", \"Ruby\")).build();\neq(\"Ruby\", pack.entries().get(\"ruby\").properties().get(\"name\"));\neq(List.of(\"base\"), pack.dependencies());\nvar patch = ContentUpdate.builder().id(\"polish\").version(v).targetPackId(pack.id())\n        .add(\"item\", \"opal\", Map.of()).modify(\"item\", \"ruby\", Map.of(\"name\",\"Gem\"))\n        .remove(\"item\", \"opal\").build();\neq(ContentUpdate.UpdateOperation.Type.MODIFY, patch.operations().get(1).type());\neq(\"ruby\", patch.operations().get(1).entryId());\nthrowsEx(IllegalArgumentException.class, () -> ContentPack.builder().build());\nthrowsEx(IllegalArgumentException.class, () -> ContentUpdate.builder().build());"
+  },
+  {
+    "name": "EntityEvent",
+    "qualifiedName": "dev.nova.api.EntityEvent",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/EntityEvent.java",
+    "docs": "Entity events.",
+    "members": [
+      {
+        "name": "EntityEvent",
+        "signature": "EntityEvent(java.lang.String name, java.lang.String entityId, java.lang.Object entity)",
+        "docs": ""
+      },
+      {
+        "name": "entityId",
+        "signature": "java.lang.String entityId()",
+        "docs": ""
+      },
+      {
+        "name": "entity",
+        "signature": "java.lang.Object entity()",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "Event",
+    "qualifiedName": "dev.nova.api.Event",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/Event.java",
+    "docs": "Base event class. All events fired through the EventBus are instances of this or its subclasses.",
+    "members": [
+      {
+        "name": "name",
+        "signature": "java.lang.String name()",
+        "docs": ""
+      },
+      {
+        "name": "timestamp",
+        "signature": "long timestamp()",
+        "docs": ""
+      },
+      {
+        "name": "isCancelled",
+        "signature": "boolean isCancelled()",
+        "docs": ""
+      },
+      {
+        "name": "setCancelled",
+        "signature": "void setCancelled(boolean cancelled)",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": "Get a data value by key."
+      },
+      {
+        "name": "get",
+        "signature": "T get(java.lang.String key, java.lang.Class<T> type)",
+        "docs": "Get a data value by key with type safety."
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "EventBus",
+    "qualifiedName": "dev.nova.api.EventBus",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/EventBus.java",
+    "docs": "Event Bus for dynamic event subscription.\n Allows mods to register listeners at runtime, not just at compile time.",
+    "members": [
+      {
+        "name": "getInstance",
+        "signature": "static dev.nova.api.EventBus getInstance()",
+        "docs": "Get the global event bus instance."
+      },
+      {
+        "name": "setInstance",
+        "signature": "static void setInstance(dev.nova.api.EventBus bus)",
+        "docs": "Set a custom event bus instance (for testing)."
+      },
+      {
+        "name": "subscribe",
+        "signature": "dev.nova.api.EventBus.Subscription subscribe(java.lang.String eventName, java.util.function.Consumer<dev.nova.api.Event> listener)",
+        "docs": "Subscribe to an event.\n@param eventName The event name (e.g., \"tick\", \"player_join\", \"block_break\")\n@param listener The listener to call when the event fires\n@return A subscription token that can be used to unsubscribe"
+      },
+      {
+        "name": "subscribeOnce",
+        "signature": "dev.nova.api.EventBus.Subscription subscribeOnce(java.lang.String eventName, java.util.function.Consumer<dev.nova.api.Event> listener)",
+        "docs": "Subscribe to an event for a single firing.\n@param eventName The event name\n@param listener The listener to call once\n@return A subscription token"
+      },
+      {
+        "name": "unsubscribe",
+        "signature": "void unsubscribe(java.lang.String eventName, java.util.function.Consumer<dev.nova.api.Event> listener)",
+        "docs": "Unsubscribe a specific listener.\n@param eventName The event name\n@param listener The listener to remove"
+      },
+      {
+        "name": "fire",
+        "signature": "void fire(dev.nova.api.Event event)",
+        "docs": "Fire an event to all subscribers.\n@param event The event to fire"
+      },
+      {
+        "name": "fire",
+        "signature": "void fire(java.lang.String eventName, java.lang.Object data)",
+        "docs": "Fire a simple event with just a name and optional data.\n@param eventName The event name\n@param data Optional data object"
+      },
+      {
+        "name": "fire",
+        "signature": "void fire(java.lang.String eventName, java.lang.Object[] args)",
+        "docs": "Fire an event with multiple data objects.\n@param eventName The event name\n@param args The data arguments"
+      },
+      {
+        "name": "listenerCount",
+        "signature": "int listenerCount(java.lang.String eventName)",
+        "docs": "Get the number of listeners for an event."
+      },
+      {
+        "name": "clear",
+        "signature": "void clear()",
+        "docs": "Clear all listeners (for testing)."
+      }
+    ],
+    "exampleTitle": "event subscriptions survive reentry, cancellation and repeated callbacks",
+    "example": "EventBus bus = EventBus.getInstance();\nList<String> seen = new ArrayList<>();\njava.util.function.Consumer<Event> listener = e -> seen.add(\"regular\");\nvar first = bus.subscribe(\"probe\", listener);\nvar second = bus.subscribe(\"probe\", listener);\nfirst.cancel();\nfirst.cancel();\nbus.subscribeOnce(\"probe\", e -> {\n    seen.add(\"once\");\n    bus.subscribeOnce(\"probe\", nested -> seen.add(\"nested\"));\n    bus.fire(\"probe\", \"again\");\n});\nbus.fire(\"probe\", \"start\");\neq(List.of(\"regular\", \"once\", \"regular\", \"nested\"), seen);\nsecond.cancel();\neq(0, bus.listenerCount(\"probe\"));"
+  },
+  {
+    "name": "Subscription",
+    "qualifiedName": "dev.nova.api.EventBus.Subscription",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/EventBus.java",
+    "docs": "Token returned by subscribe() to allow easy unsubscription.",
+    "members": [
+      {
+        "name": "cancel",
+        "signature": "void cancel()",
+        "docs": "Cancel only this registration. A dispatch already in progress uses its snapshot."
+      }
+    ],
+    "exampleTitle": "event subscriptions survive reentry, cancellation and repeated callbacks",
+    "example": "EventBus bus = EventBus.getInstance();\nList<String> seen = new ArrayList<>();\njava.util.function.Consumer<Event> listener = e -> seen.add(\"regular\");\nvar first = bus.subscribe(\"probe\", listener);\nvar second = bus.subscribe(\"probe\", listener);\nfirst.cancel();\nfirst.cancel();\nbus.subscribeOnce(\"probe\", e -> {\n    seen.add(\"once\");\n    bus.subscribeOnce(\"probe\", nested -> seen.add(\"nested\"));\n    bus.fire(\"probe\", \"again\");\n});\nbus.fire(\"probe\", \"start\");\neq(List.of(\"regular\", \"once\", \"regular\", \"nested\"), seen);\nsecond.cancel();\neq(0, bus.listenerCount(\"probe\"));"
+  },
+  {
+    "name": "ItemEvent",
+    "qualifiedName": "dev.nova.api.ItemEvent",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ItemEvent.java",
+    "docs": "Item-related events.",
+    "members": [
+      {
+        "name": "ItemEvent",
+        "signature": "ItemEvent(java.lang.String name, java.lang.String itemId, dev.nova.api.NovaPlayer player)",
+        "docs": ""
+      },
+      {
+        "name": "itemId",
+        "signature": "java.lang.String itemId()",
+        "docs": ""
+      },
+      {
+        "name": "player",
+        "signature": "dev.nova.api.NovaPlayer player()",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "Json",
+    "qualifiedName": "dev.nova.api.Json",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/Json.java",
+    "docs": "Minimal strict JSON parser (objects, arrays, strings, numbers, booleans, null) for manifests.",
+    "members": [
+      {
+        "name": "parse",
+        "signature": "static java.lang.Object parse(java.lang.String text)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "directory mod config rejects invalid, oversized and nested data",
+    "example": "Path root = Files.createTempDirectory(\"nova-config\");\nPath config = root.resolve(\"config.json\");\ntry {\n    var ctx = new ModContext(mf(\"settings\", \"1.0.0\"), new ProgramHost(s -> {}), root);\n    eq(Map.of(), ctx.configuration());\n    Files.writeString(config, \"{\\\"enabled\\\":true}\");\n    eq(true, ctx.configuration().get(\"enabled\"));\n    for (String invalid : List.of(\"[]\", \"{\\\"n\\\":01}\", \"{\\\"n\\\":1e900}\", \"[\".repeat(150), \" \".repeat(1048577))) {\n        Files.writeString(config, invalid);\n        throwsEx(IOException.class, ctx::configuration);\n    }\n} finally { Files.deleteIfExists(config); Files.delete(root); }"
+  },
+  {
+    "name": "JsonException",
+    "qualifiedName": "dev.nova.api.Json.JsonException",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/Json.java",
+    "docs": "",
+    "members": [
+      {
+        "name": "JsonException",
+        "signature": "JsonException(java.lang.String m)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "directory mod config rejects invalid, oversized and nested data",
+    "example": "Path root = Files.createTempDirectory(\"nova-config\");\nPath config = root.resolve(\"config.json\");\ntry {\n    var ctx = new ModContext(mf(\"settings\", \"1.0.0\"), new ProgramHost(s -> {}), root);\n    eq(Map.of(), ctx.configuration());\n    Files.writeString(config, \"{\\\"enabled\\\":true}\");\n    eq(true, ctx.configuration().get(\"enabled\"));\n    for (String invalid : List.of(\"[]\", \"{\\\"n\\\":01}\", \"{\\\"n\\\":1e900}\", \"[\".repeat(150), \" \".repeat(1048577))) {\n        Files.writeString(config, invalid);\n        throwsEx(IOException.class, ctx::configuration);\n    }\n} finally { Files.deleteIfExists(config); Files.delete(root); }"
+  },
+  {
+    "name": "ModContext",
+    "qualifiedName": "dev.nova.api.ModContext",
+    "kind": "record",
+    "source": "nova-api/src/main/java/dev/nova/api/ModContext.java",
+    "docs": "",
+    "members": [
+      {
+        "name": "manifest",
+        "signature": "dev.nova.api.ModManifest manifest",
+        "docs": ""
+      },
+      {
+        "name": "host",
+        "signature": "dev.nova.api.ProgramHost host",
+        "docs": ""
+      },
+      {
+        "name": "root",
+        "signature": "java.nio.file.Path root",
+        "docs": ""
+      },
+      {
+        "name": "eventBus",
+        "signature": "dev.nova.api.EventBus eventBus",
+        "docs": ""
+      },
+      {
+        "name": "resourceManager",
+        "signature": "dev.nova.api.ResourceManager resourceManager",
+        "docs": ""
+      },
+      {
+        "name": "ModContext",
+        "signature": "ModContext(dev.nova.api.ModManifest manifest, dev.nova.api.ProgramHost host, java.nio.file.Path root, dev.nova.api.EventBus eventBus, dev.nova.api.ResourceManager resourceManager)",
+        "docs": ""
+      },
+      {
+        "name": "ModContext",
+        "signature": "ModContext(dev.nova.api.ModManifest manifest, dev.nova.api.ProgramHost host, java.nio.file.Path root, dev.nova.api.EventBus eventBus)",
+        "docs": ""
+      },
+      {
+        "name": "ModContext",
+        "signature": "ModContext(dev.nova.api.ModManifest manifest, dev.nova.api.ProgramHost host, java.nio.file.Path root)",
+        "docs": ""
+      },
+      {
+        "name": "configuration",
+        "signature": "java.util.Map<java.lang.String,java.lang.Object> configuration() throws java.io.IOException",
+        "docs": "Read this directory mod's optional config.json. Missing files yield an empty map.\n The file must contain a JSON object and be no larger than 1 MiB.\n@throws java.io.IOException for unreadable, linked, oversized or malformed files"
+      },
+      {
+        "name": "toString",
+        "signature": "java.lang.String toString()",
+        "docs": ""
+      },
+      {
+        "name": "hashCode",
+        "signature": "int hashCode()",
+        "docs": ""
+      },
+      {
+        "name": "equals",
+        "signature": "boolean equals(java.lang.Object o)",
+        "docs": ""
+      },
+      {
+        "name": "manifest",
+        "signature": "dev.nova.api.ModManifest manifest()",
+        "docs": ""
+      },
+      {
+        "name": "host",
+        "signature": "dev.nova.api.ProgramHost host()",
+        "docs": ""
+      },
+      {
+        "name": "root",
+        "signature": "java.nio.file.Path root()",
+        "docs": ""
+      },
+      {
+        "name": "eventBus",
+        "signature": "dev.nova.api.EventBus eventBus()",
+        "docs": ""
+      },
+      {
+        "name": "resourceManager",
+        "signature": "dev.nova.api.ResourceManager resourceManager()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "directory mod config rejects invalid, oversized and nested data",
+    "example": "Path root = Files.createTempDirectory(\"nova-config\");\nPath config = root.resolve(\"config.json\");\ntry {\n    var ctx = new ModContext(mf(\"settings\", \"1.0.0\"), new ProgramHost(s -> {}), root);\n    eq(Map.of(), ctx.configuration());\n    Files.writeString(config, \"{\\\"enabled\\\":true}\");\n    eq(true, ctx.configuration().get(\"enabled\"));\n    for (String invalid : List.of(\"[]\", \"{\\\"n\\\":01}\", \"{\\\"n\\\":1e900}\", \"[\".repeat(150), \" \".repeat(1048577))) {\n        Files.writeString(config, invalid);\n        throwsEx(IOException.class, ctx::configuration);\n    }\n} finally { Files.deleteIfExists(config); Files.delete(root); }"
+  },
+  {
+    "name": "ModManifest",
+    "qualifiedName": "dev.nova.api.ModManifest",
+    "kind": "record",
+    "source": "nova-api/src/main/java/dev/nova/api/ModManifest.java",
+    "docs": "nova.mod.json. Validated strictly: unknown/invalid fields are errors, not silently ignored.",
+    "members": [
+      {
+        "name": "id",
+        "signature": "java.lang.String id",
+        "docs": ""
+      },
+      {
+        "name": "version",
+        "signature": "dev.nova.api.Version version",
+        "docs": ""
+      },
+      {
+        "name": "novaVersion",
+        "signature": "dev.nova.api.VersionRange novaVersion",
+        "docs": ""
+      },
+      {
+        "name": "main",
+        "signature": "java.lang.String main",
+        "docs": ""
+      },
+      {
+        "name": "entrypoint",
+        "signature": "java.lang.String entrypoint",
+        "docs": ""
+      },
+      {
+        "name": "dependencies",
+        "signature": "java.util.List<dev.nova.api.ModManifest.Dependency> dependencies",
+        "docs": ""
+      },
+      {
+        "name": "ModManifest",
+        "signature": "ModManifest(java.lang.String id, dev.nova.api.Version version, dev.nova.api.VersionRange novaVersion, java.lang.String main, java.lang.String entrypoint, java.util.List<dev.nova.api.ModManifest.Dependency> dependencies)",
+        "docs": ""
+      },
+      {
+        "name": "parse",
+        "signature": "static dev.nova.api.ModManifest parse(java.lang.String json) throws dev.nova.api.ModManifest.ManifestException",
+        "docs": ""
+      },
+      {
+        "name": "toString",
+        "signature": "java.lang.String toString()",
+        "docs": ""
+      },
+      {
+        "name": "hashCode",
+        "signature": "int hashCode()",
+        "docs": ""
+      },
+      {
+        "name": "equals",
+        "signature": "boolean equals(java.lang.Object o)",
+        "docs": ""
+      },
+      {
+        "name": "id",
+        "signature": "java.lang.String id()",
+        "docs": ""
+      },
+      {
+        "name": "version",
+        "signature": "dev.nova.api.Version version()",
+        "docs": ""
+      },
+      {
+        "name": "novaVersion",
+        "signature": "dev.nova.api.VersionRange novaVersion()",
+        "docs": ""
+      },
+      {
+        "name": "main",
+        "signature": "java.lang.String main()",
+        "docs": ""
+      },
+      {
+        "name": "entrypoint",
+        "signature": "java.lang.String entrypoint()",
+        "docs": ""
+      },
+      {
+        "name": "dependencies",
+        "signature": "java.util.List<dev.nova.api.ModManifest.Dependency> dependencies()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "manifest parses; unknown field, bad id, missing fields are errors",
+    "example": "ModManifest m = mf(\"a_mod\", \"1.0.0\", \"b@^1.0.0\");\neq(\"a_mod\", m.id()); eq(1, m.dependencies().size());\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\",\\\"extra\\\":1}\")).getMessage(), \"unknown field 'extra'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"A\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\"}\")).getMessage(), \"invalid id\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\"}\")).getMessage(), \"missing required field 'version'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\"}\")).getMessage(), \"'main'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{bad json\")).getMessage(), \"invalid JSON\");"
+  },
+  {
+    "name": "Dependency",
+    "qualifiedName": "dev.nova.api.ModManifest.Dependency",
+    "kind": "record",
+    "source": "nova-api/src/main/java/dev/nova/api/ModManifest.java",
+    "docs": "",
+    "members": [
+      {
+        "name": "id",
+        "signature": "java.lang.String id",
+        "docs": ""
+      },
+      {
+        "name": "range",
+        "signature": "dev.nova.api.VersionRange range",
+        "docs": ""
+      },
+      {
+        "name": "Dependency",
+        "signature": "Dependency(java.lang.String id, dev.nova.api.VersionRange range)",
+        "docs": ""
+      },
+      {
+        "name": "toString",
+        "signature": "java.lang.String toString()",
+        "docs": ""
+      },
+      {
+        "name": "hashCode",
+        "signature": "int hashCode()",
+        "docs": ""
+      },
+      {
+        "name": "equals",
+        "signature": "boolean equals(java.lang.Object o)",
+        "docs": ""
+      },
+      {
+        "name": "id",
+        "signature": "java.lang.String id()",
+        "docs": ""
+      },
+      {
+        "name": "range",
+        "signature": "dev.nova.api.VersionRange range()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "manifest parses; unknown field, bad id, missing fields are errors",
+    "example": "ModManifest m = mf(\"a_mod\", \"1.0.0\", \"b@^1.0.0\");\neq(\"a_mod\", m.id()); eq(1, m.dependencies().size());\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\",\\\"extra\\\":1}\")).getMessage(), \"unknown field 'extra'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"A\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\"}\")).getMessage(), \"invalid id\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\"}\")).getMessage(), \"missing required field 'version'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\"}\")).getMessage(), \"'main'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{bad json\")).getMessage(), \"invalid JSON\");"
+  },
+  {
+    "name": "ManifestException",
+    "qualifiedName": "dev.nova.api.ModManifest.ManifestException",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ModManifest.java",
+    "docs": "",
+    "members": [
+      {
+        "name": "ManifestException",
+        "signature": "ManifestException(java.lang.String m)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "manifest parses; unknown field, bad id, missing fields are errors",
+    "example": "ModManifest m = mf(\"a_mod\", \"1.0.0\", \"b@^1.0.0\");\neq(\"a_mod\", m.id()); eq(1, m.dependencies().size());\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\",\\\"extra\\\":1}\")).getMessage(), \"unknown field 'extra'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"A\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\"}\")).getMessage(), \"invalid id\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"novaVersion\\\":\\\"*\\\",\\\"main\\\":\\\"x\\\"}\")).getMessage(), \"missing required field 'version'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{\\\"id\\\":\\\"ab\\\",\\\"version\\\":\\\"1.0.0\\\",\\\"novaVersion\\\":\\\"*\\\"}\")).getMessage(), \"'main'\");\ncontains(throwsEx(ModManifest.ManifestException.class, () -> ModManifest.parse(\"{bad json\")).getMessage(), \"invalid JSON\");"
+  },
+  {
+    "name": "Nova",
+    "qualifiedName": "dev.nova.api.Nova",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/Nova.java",
+    "docs": "Static facade used by generated code. The host installs a log sink.",
+    "members": [
+      {
+        "name": "setLogSink",
+        "signature": "static void setLogSink(java.util.function.BiConsumer<java.lang.String,java.lang.String> s)",
+        "docs": ""
+      },
+      {
+        "name": "log",
+        "signature": "static void log(java.lang.String modId, java.lang.String message)",
+        "docs": ""
+      },
+      {
+        "name": "cond",
+        "signature": "static boolean cond(boolean b)",
+        "docs": "Identity function: stops javac from constant-folding loop conditions (see Compiler wiki page)."
+      }
+    ],
+    "exampleTitle": "applied patch changes behaviour of the already-installed program",
+    "example": "List<String> out = new ArrayList<>(); Nova.setLogSink((m, s) -> out.add(s));\ntry {\n    ProgramHost h = new ProgramHost(s -> {});\n    h.install(instantiate(classes(V1)));\n    h.fire(\"tick\", 1);\n    var p = h.submitPatch(patch(1, V2));\n    h.fire(\"tick\", 2);            // not applied before the safe point\n    h.safePoint();\n    h.fire(\"tick\", 3);\n    eq(List.of(\"one\", \"one\", \"two\"), out);\n    eq(PatchStatus.APPLIED, p.future().get().status());\n} finally { Nova.setLogSink(null); }"
+  },
+  {
+    "name": "NovaPlayer",
+    "qualifiedName": "dev.nova.api.NovaPlayer",
+    "kind": "interface",
+    "source": "nova-api/src/main/java/dev/nova/api/NovaPlayer.java",
+    "docs": "Public, stable view of a player as seen by Nova programs.",
+    "members": [
+      {
+        "name": "name",
+        "signature": "java.lang.String name()",
+        "docs": ""
+      },
+      {
+        "name": "health",
+        "signature": "double health()",
+        "docs": ""
+      },
+      {
+        "name": "sendMessage",
+        "signature": "void sendMessage(java.lang.String message)",
+        "docs": ""
+      },
+      {
+        "name": "heal",
+        "signature": "void heal(double amount)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "NovaProgram",
+    "qualifiedName": "dev.nova.api.NovaProgram",
+    "kind": "interface",
+    "source": "nova-api/src/main/java/dev/nova/api/NovaProgram.java",
+    "docs": "Contract implemented by every class generated from a .nova file.",
+    "members": [
+      {
+        "name": "modId",
+        "signature": "java.lang.String modId()",
+        "docs": ""
+      },
+      {
+        "name": "structuralSignature",
+        "signature": "java.lang.String structuralSignature()",
+        "docs": "Canonical text of everything that cannot be hot-swapped (mod metadata, items, blocks)."
+      },
+      {
+        "name": "declarations",
+        "signature": "java.util.List<java.lang.String> declarations()",
+        "docs": "Human-readable declaration lines, e.g. \"item:ruby name=Ruby stack_size=64\"."
+      },
+      {
+        "name": "events",
+        "signature": "java.util.Set<java.lang.String> events()",
+        "docs": ""
+      },
+      {
+        "name": "commands",
+        "signature": "java.util.Set<java.lang.String> commands()",
+        "docs": ""
+      },
+      {
+        "name": "dispatch",
+        "signature": "void dispatch(java.lang.String event, java.lang.Object[] args) throws java.lang.Exception",
+        "docs": ""
+      },
+      {
+        "name": "runCommand",
+        "signature": "boolean runCommand(java.lang.String name, dev.nova.api.NovaPlayer player) throws java.lang.Exception",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "applied patch changes behaviour of the already-installed program",
+    "example": "List<String> out = new ArrayList<>(); Nova.setLogSink((m, s) -> out.add(s));\ntry {\n    ProgramHost h = new ProgramHost(s -> {});\n    h.install(instantiate(classes(V1)));\n    h.fire(\"tick\", 1);\n    var p = h.submitPatch(patch(1, V2));\n    h.fire(\"tick\", 2);            // not applied before the safe point\n    h.safePoint();\n    h.fire(\"tick\", 3);\n    eq(List.of(\"one\", \"one\", \"two\"), out);\n    eq(PatchStatus.APPLIED, p.future().get().status());\n} finally { Nova.setLogSink(null); }"
+  },
+  {
+    "name": "PlayerEvent",
+    "qualifiedName": "dev.nova.api.PlayerEvent",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/PlayerEvent.java",
+    "docs": "Player-related events.",
+    "members": [
+      {
+        "name": "PlayerEvent",
+        "signature": "PlayerEvent(java.lang.String name, dev.nova.api.NovaPlayer player)",
+        "docs": ""
+      },
+      {
+        "name": "player",
+        "signature": "dev.nova.api.NovaPlayer player()",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "ProgramHost",
+    "qualifiedName": "dev.nova.api.ProgramHost",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ProgramHost.java",
+    "docs": "Holds the currently active program of each mod, dispatches events to it, and applies live patches\n at a safe point (the host calls {@link #safePoint()} once per tick, from the game thread).\n The previous working program stays active whenever a patch is rejected or fails.",
+    "members": [
+      {
+        "name": "ProgramHost",
+        "signature": "ProgramHost(java.util.function.Consumer<java.lang.String> log)",
+        "docs": ""
+      },
+      {
+        "name": "install",
+        "signature": "void install(dev.nova.api.NovaProgram p)",
+        "docs": ""
+      },
+      {
+        "name": "uninstall",
+        "signature": "void uninstall(java.lang.String modId)",
+        "docs": ""
+      },
+      {
+        "name": "program",
+        "signature": "dev.nova.api.NovaProgram program(java.lang.String modId)",
+        "docs": ""
+      },
+      {
+        "name": "programs",
+        "signature": "java.util.Collection<dev.nova.api.NovaProgram> programs()",
+        "docs": ""
+      },
+      {
+        "name": "fire",
+        "signature": "void fire(java.lang.String event, java.lang.Object[] args)",
+        "docs": "Fire an event; a failing handler is logged and does not crash the host."
+      },
+      {
+        "name": "runCommand",
+        "signature": "boolean runCommand(java.lang.String modId, java.lang.String command, dev.nova.api.NovaPlayer player)",
+        "docs": ""
+      },
+      {
+        "name": "submitPatch",
+        "signature": "dev.nova.api.ProgramHost.Pending submitPatch(dev.nova.protocol.PatchRequest r)",
+        "docs": ""
+      },
+      {
+        "name": "safePoint",
+        "signature": "void safePoint()",
+        "docs": "Must be called from the game thread at a point where swapping handlers is safe (between ticks)."
+      }
+    ],
+    "exampleTitle": "applied patch changes behaviour of the already-installed program",
+    "example": "List<String> out = new ArrayList<>(); Nova.setLogSink((m, s) -> out.add(s));\ntry {\n    ProgramHost h = new ProgramHost(s -> {});\n    h.install(instantiate(classes(V1)));\n    h.fire(\"tick\", 1);\n    var p = h.submitPatch(patch(1, V2));\n    h.fire(\"tick\", 2);            // not applied before the safe point\n    h.safePoint();\n    h.fire(\"tick\", 3);\n    eq(List.of(\"one\", \"one\", \"two\"), out);\n    eq(PatchStatus.APPLIED, p.future().get().status());\n} finally { Nova.setLogSink(null); }"
+  },
+  {
+    "name": "Pending",
+    "qualifiedName": "dev.nova.api.ProgramHost.Pending",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ProgramHost.java",
+    "docs": "",
+    "members": [
+      {
+        "name": "future",
+        "signature": "java.util.concurrent.CompletableFuture<dev.nova.protocol.PatchResult> future()",
+        "docs": ""
+      },
+      {
+        "name": "cancel",
+        "signature": "boolean cancel()",
+        "docs": "Succeeds only if the host has not started applying; guarantees a timed-out patch is never applied later."
+      }
+    ],
+    "exampleTitle": "applied patch changes behaviour of the already-installed program",
+    "example": "List<String> out = new ArrayList<>(); Nova.setLogSink((m, s) -> out.add(s));\ntry {\n    ProgramHost h = new ProgramHost(s -> {});\n    h.install(instantiate(classes(V1)));\n    h.fire(\"tick\", 1);\n    var p = h.submitPatch(patch(1, V2));\n    h.fire(\"tick\", 2);            // not applied before the safe point\n    h.safePoint();\n    h.fire(\"tick\", 3);\n    eq(List.of(\"one\", \"one\", \"two\"), out);\n    eq(PatchStatus.APPLIED, p.future().get().status());\n} finally { Nova.setLogSink(null); }"
+  },
+  {
+    "name": "ResourceManager",
+    "qualifiedName": "dev.nova.api.ResourceManager",
+    "kind": "interface",
+    "source": "nova-api/src/main/java/dev/nova/api/ResourceManager.java",
+    "docs": "Resource Manager for loading mod assets (textures, models, JSON, sounds, etc.).\n Supports loading from mod JAR files and development directories.",
+    "members": [
+      {
+        "name": "registerMod",
+        "signature": "void registerMod(java.lang.String modId, java.nio.file.Path modRoot)",
+        "docs": "Register a mod's resource pack."
+      },
+      {
+        "name": "registerModJar",
+        "signature": "void registerModJar(java.lang.String modId, java.nio.file.Path jarPath)",
+        "docs": "Register a mod's resource pack from a JAR file."
+      },
+      {
+        "name": "unregisterMod",
+        "signature": "void unregisterMod(java.lang.String modId)",
+        "docs": "Unregister a mod's resource pack."
+      },
+      {
+        "name": "getResource",
+        "signature": "java.util.Optional<byte[]> getResource(java.lang.String modId, java.lang.String path)",
+        "docs": "Get a resource as bytes. Searches in pack order (later packs override earlier)."
+      },
+      {
+        "name": "getResourceAsStream",
+        "signature": "java.util.Optional<java.io.InputStream> getResourceAsStream(java.lang.String modId, java.lang.String path)",
+        "docs": "Get a resource as InputStream."
+      },
+      {
+        "name": "getResourceAsString",
+        "signature": "java.util.Optional<java.lang.String> getResourceAsString(java.lang.String modId, java.lang.String path)",
+        "docs": "Get a resource as String (for JSON, text files)."
+      },
+      {
+        "name": "getResourceUrl",
+        "signature": "java.util.Optional<java.net.URL> getResourceUrl(java.lang.String modId, java.lang.String path)",
+        "docs": "Get a resource URL (for textures, models that need URL)."
+      },
+      {
+        "name": "listResources",
+        "signature": "java.util.List<java.lang.String> listResources(java.lang.String modId, java.lang.String prefix)",
+        "docs": "List all resources under a path prefix for a mod."
+      },
+      {
+        "name": "clearCache",
+        "signature": "void clearCache()",
+        "docs": "Clear the resource cache."
+      },
+      {
+        "name": "getModIds",
+        "signature": "java.util.Set<java.lang.String> getModIds()",
+        "docs": "Get all registered mod IDs."
+      }
+    ],
+    "exampleTitle": "resource pack reload invalidates cached bytes and retains override order",
+    "example": "var resources = ResourceManagerImpl.getInstance();\nPath one = Files.createTempDirectory(\"nova-resource-one\");\nPath two = Files.createTempDirectory(\"nova-resource-two\");\nPath file = Files.createDirectories(one.resolve(\"assets/resource_mod\")).resolve(\"message.txt\");\nFiles.writeString(file, \"old\");\nPath replacement = Files.createDirectories(two.resolve(\"resources/assets/resource_mod\")).resolve(\"message.txt\");\nFiles.writeString(replacement, \"new\");\ntry {\n    resources.registerMod(\"resource_mod\", one);\n    byte[] bytes = resources.getResource(\"resource_mod\", \"message.txt\").orElseThrow();\n    bytes[0] = 0;\n    eq(\"old\", new String(resources.getResource(\"resource_mod\", \"message.txt\").orElseThrow(), java.nio.charset.StandardCharsets.UTF_8));\n    resources.registerMod(\"resource_mod\", two);\n    eq(\"new\", new String(resources.getResource(\"resource_mod\", \"message.txt\").orElseThrow(), java.nio.charset.StandardCharsets.UTF_8));\n    eq(List.of(\"message.txt\"), resources.listResources(\"resource_mod\", \"\"));\n    eq(replacement.toRealPath().toUri().toURL(), resources.getResourceUrl(\"resource_mod\", \"message.txt\").orElseThrow());\n    yes(resources.getResource(\"resource_mod\", \"../unrelated.txt\").isEmpty(), \"invalid resource path accepted\");\n    yes(resources.listResources(\"resource_mod\", \"..\").isEmpty(), \"invalid prefix accepted\");\n} finally {\n    resources.unregisterMod(\"resource_mod\");\n    for (Path root : List.of(one, two)) {\n        try (var paths = Files.walk(root)) {\n            for (Path path : paths.sorted(Comparator.reverseOrder()).toList()) Files.delete(path);\n        }\n    }\n}"
+  },
+  {
+    "name": "ScreenEvent",
+    "qualifiedName": "dev.nova.api.ScreenEvent",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/ScreenEvent.java",
+    "docs": "Screen/GUI events.",
+    "members": [
+      {
+        "name": "ScreenEvent",
+        "signature": "ScreenEvent(java.lang.String name, java.lang.String screenClass, java.lang.Object screenInstance)",
+        "docs": ""
+      },
+      {
+        "name": "screenClass",
+        "signature": "java.lang.String screenClass()",
+        "docs": ""
+      },
+      {
+        "name": "screenInstance",
+        "signature": "java.lang.Object screenInstance()",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "SimpleEvent",
+    "qualifiedName": "dev.nova.api.SimpleEvent",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/SimpleEvent.java",
+    "docs": "Simple event with a map of data.",
+    "members": [
+      {
+        "name": "SimpleEvent",
+        "signature": "SimpleEvent(java.lang.String name, java.lang.Object[] args)",
+        "docs": ""
+      },
+      {
+        "name": "SimpleEvent",
+        "signature": "SimpleEvent(java.lang.String name, java.util.Map<java.lang.String,java.lang.Object> data)",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": ""
+      },
+      {
+        "name": "put",
+        "signature": "dev.nova.api.SimpleEvent put(java.lang.String key, java.lang.Object value)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "TickEvent",
+    "qualifiedName": "dev.nova.api.TickEvent",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/TickEvent.java",
+    "docs": "Tick events.",
+    "members": [
+      {
+        "name": "TickEvent",
+        "signature": "TickEvent(java.lang.String name, long tickTime, int phase)",
+        "docs": ""
+      },
+      {
+        "name": "tickTime",
+        "signature": "long tickTime()",
+        "docs": ""
+      },
+      {
+        "name": "phase",
+        "signature": "int phase()",
+        "docs": ""
+      },
+      {
+        "name": "get",
+        "signature": "java.lang.Object get(java.lang.String key)",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "Java event payloads preserve typed data and cancellation",
+    "example": "NovaPlayer player = new NovaPlayer() {\n    public String name() { return \"test\"; }\n    public double health() { return 12; }\n    public void sendMessage(String message) { throw new UnsupportedOperationException(); }\n    public void heal(double amount) { throw new UnsupportedOperationException(); }\n};\nvar position = new BlockPos(1,2,3).offset(0,1,0);\neq(3, new BlockEvent(\"place\", position, \"stone\").pos().y());\neq(player, new PlayerEvent(\"join\", player).player());\neq(\"item\", new ItemEvent(\"use\", \"item\", player).itemId());\neq(\"mob\", new EntityEvent(\"spawn\", \"mob\", player).entityId());\neq(\"menu\", new ScreenEvent(\"open\",\"menu\",player).screenClass());\neq(10L, new TickEvent(\"tick\",10L,1).tickTime());\nChatEvent chat = new ChatEvent(\"chat\",player,\"hello\");\nchat.setModifiedMessage(\"hi\");\neq(\"hi\", chat.modifiedMessage());\nEvent data = new SimpleEvent(\"demo\", Map.of(\"key\",\"value\"));\ndata.setCancelled(true);\nyes(data.isCancelled(), \"cancelled flag\");\neq(\"value\", data.get(\"key\", String.class));\neq(null, data.get(\"key\", Integer.class));"
+  },
+  {
+    "name": "Version",
+    "qualifiedName": "dev.nova.api.Version",
+    "kind": "record",
+    "source": "nova-api/src/main/java/dev/nova/api/Version.java",
+    "docs": "",
+    "members": [
+      {
+        "name": "major",
+        "signature": "int major",
+        "docs": ""
+      },
+      {
+        "name": "minor",
+        "signature": "int minor",
+        "docs": ""
+      },
+      {
+        "name": "patch",
+        "signature": "int patch",
+        "docs": ""
+      },
+      {
+        "name": "Version",
+        "signature": "Version(int major, int minor, int patch)",
+        "docs": ""
+      },
+      {
+        "name": "parse",
+        "signature": "static dev.nova.api.Version parse(java.lang.String s)",
+        "docs": ""
+      },
+      {
+        "name": "compareTo",
+        "signature": "int compareTo(dev.nova.api.Version o)",
+        "docs": ""
+      },
+      {
+        "name": "toString",
+        "signature": "java.lang.String toString()",
+        "docs": ""
+      },
+      {
+        "name": "hashCode",
+        "signature": "int hashCode()",
+        "docs": ""
+      },
+      {
+        "name": "equals",
+        "signature": "boolean equals(java.lang.Object o)",
+        "docs": ""
+      },
+      {
+        "name": "major",
+        "signature": "int major()",
+        "docs": ""
+      },
+      {
+        "name": "minor",
+        "signature": "int minor()",
+        "docs": ""
+      },
+      {
+        "name": "patch",
+        "signature": "int patch()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "version ordering and ranges",
+    "example": "yes(Version.parse(\"1.2.10\").compareTo(Version.parse(\"1.2.9\")) > 0, \"numeric compare\");\nyes(VersionRange.parse(\"^1.2.0\").contains(Version.parse(\"1.9.0\")), \"caret in\");\nyes(!VersionRange.parse(\"^1.2.0\").contains(Version.parse(\"2.0.0\")), \"caret out\");\nyes(!VersionRange.parse(\"^0.1.0\").contains(Version.parse(\"0.2.0\")), \"caret 0.x\");\nyes(VersionRange.parse(\">=1.0.0\").contains(Version.parse(\"7.0.0\")), \"gte\");\nyes(VersionRange.parse(\"1.0.0\").contains(Version.parse(\"1.0.0\")) && !VersionRange.parse(\"1.0.0\").contains(Version.parse(\"1.0.1\")), \"exact\");\nthrowsEx(IllegalArgumentException.class, () -> Version.parse(\"1.x\"));"
+  },
+  {
+    "name": "VersionRange",
+    "qualifiedName": "dev.nova.api.VersionRange",
+    "kind": "class",
+    "source": "nova-api/src/main/java/dev/nova/api/VersionRange.java",
+    "docs": "Supported forms: \"*\", \"1.2.3\" (exact), \">=1.2.3\", \"^1.2.3\" (compatible: same major; for 0.x same minor).",
+    "members": [
+      {
+        "name": "parse",
+        "signature": "static dev.nova.api.VersionRange parse(java.lang.String s)",
+        "docs": ""
+      },
+      {
+        "name": "contains",
+        "signature": "boolean contains(dev.nova.api.Version v)",
+        "docs": ""
+      },
+      {
+        "name": "toString",
+        "signature": "java.lang.String toString()",
+        "docs": ""
+      }
+    ],
+    "exampleTitle": "version ordering and ranges",
+    "example": "yes(Version.parse(\"1.2.10\").compareTo(Version.parse(\"1.2.9\")) > 0, \"numeric compare\");\nyes(VersionRange.parse(\"^1.2.0\").contains(Version.parse(\"1.9.0\")), \"caret in\");\nyes(!VersionRange.parse(\"^1.2.0\").contains(Version.parse(\"2.0.0\")), \"caret out\");\nyes(!VersionRange.parse(\"^0.1.0\").contains(Version.parse(\"0.2.0\")), \"caret 0.x\");\nyes(VersionRange.parse(\">=1.0.0\").contains(Version.parse(\"7.0.0\")), \"gte\");\nyes(VersionRange.parse(\"1.0.0\").contains(Version.parse(\"1.0.0\")) && !VersionRange.parse(\"1.0.0\").contains(Version.parse(\"1.0.1\")), \"exact\");\nthrowsEx(IllegalArgumentException.class, () -> Version.parse(\"1.x\"));"
+  }
+]

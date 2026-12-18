@@ -1,0 +1,486 @@
+/* Nova Studio - Main Stylesheet */
+/* Color palette inspired by NOVA branding */
+/* JavaFX CSS doesn't support CSS custom properties, so we inline values */
+
+/* Root pane */
+.root {
+    -fx-background-color: #0f172a;
+    -fx-font-family: "Segoe UI", "Inter", "Roboto", sans-serif;
+    -fx-font-size: 13px;
+    -fx-text-fill: #f8fafc;
+}
+
+/* Menu Bar */
+.menu-bar {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+}
+
+.menu-bar .menu-button {
+    -fx-text-fill: #f8fafc;
+    -fx-background-color: transparent;
+    -fx-padding: 8px 16px;
+}
+
+.menu-bar .menu-button:hover {
+    -fx-background-color: #334155;
+}
+
+.menu-bar .menu-button:focused {
+    -fx-background-color: #6366f1;
+}
+
+.context-menu {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0, 0, 4);
+}
+
+.context-menu .menu-item {
+    -fx-text-fill: #f8fafc;
+    -fx-padding: 8px 16px;
+}
+
+.context-menu .menu-item:hover {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: white;
+}
+
+/* Sidebar */
+.sidebar {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 1 0 0;
+    -fx-padding: 8px;
+}
+
+.sidebar .label {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-weight: bold;
+    -fx-font-size: 11px;
+    -fx-text-transform: uppercase;
+    -fx-padding: 0 0 4px 8px;
+}
+
+/* TreeView - Project Explorer */
+.tree-view {
+    -fx-background-color: transparent;
+    -fx-text-fill: #f8fafc;
+}
+
+.tree-view .tree-cell {
+    -fx-padding: 6px 8px;
+    -fx-background-color: transparent;
+    -fx-text-fill: #f8fafc;
+}
+
+.tree-view .tree-cell:hover {
+    -fx-background-color: #334155;
+}
+
+.tree-view .tree-cell:selected {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: white;
+}
+
+.tree-view .tree-cell:focused {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: white;
+}
+
+.tree-view .disclosure-node {
+    -fx-padding: 4px;
+}
+
+/* TabPane - Editor Tabs */
+.tab-pane {
+    -fx-background-color: #0f172a;
+    -fx-tab-min-width: 120px;
+    -fx-tab-max-width: 200px;
+}
+
+.tab-pane .tab-header-area {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 0 8px 0 8px;
+}
+
+.tab-pane .tab {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-background-radius: 4px 4px 0 0;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-width: 1 1 0 1;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: #cbd5e1;
+    -fx-font-size: 12px;
+    -fx-padding: 8px 12px;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: #f8fafc;
+    -fx-font-weight: 600;
+}
+
+.tab-pane .tab:hover:not(:selected) {
+    -fx-background-color: #334155;
+}
+
+.tab-pane .tab-close-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #94a3b8;
+}
+
+.tab-pane .tab-close-button:hover {
+    -fx-background-color: #ef4444;
+    -fx-text-fill: white;
+}
+
+/* Code Editor */
+.code-editor {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #f8fafc;
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    -fx-font-size: 13px;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px;
+    -fx-highlight-fill: #6366f1;
+    -fx-highlight-text-fill: white;
+}
+
+.code-editor .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.code-editor .scroll-bar .thumb {
+    -fx-background-color: #334155;
+    -fx-background-radius: 4px;
+}
+
+.code-editor .scroll-bar .thumb:hover {
+    -fx-background-color: #475569;
+}
+
+/* Output Console */
+.output-console {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #cbd5e1;
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+    -fx-font-size: 11px;
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+    -fx-padding: 8px;
+}
+
+.output-console .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.output-console .scroll-bar .thumb {
+    -fx-background-color: #334155;
+    -fx-background-radius: 4px;
+}
+
+/* Bottom Panel */
+.bottom-panel {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+}
+
+.titled-pane {
+    -fx-background-color: transparent;
+    -fx-text-fill: #cbd5e1;
+}
+
+.titled-pane > .title {
+    -fx-background-color: transparent;
+    -fx-border-color: #334155;
+    -fx-border-width: 0 0 1 0;
+    -fx-padding: 4px 8px;
+}
+
+.titled-pane > .title .arrow-button .arrow {
+    -fx-background-color: #cbd5e1;
+}
+
+.titled-pane:expanded > .title {
+    -fx-background-color: #334155;
+}
+
+.titled-pane > .content {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-padding: 8px;
+}
+
+/* Status Bar */
+.status-label {
+    -fx-text-fill: #94a3b8;
+    -fx-font-size: 11px;
+    -fx-padding: 4px 12px;
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Welcome Screen */
+.welcome-title {
+    -fx-font-size: 48px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #f8fafc;
+    -fx-effect: dropshadow(gaussian, #6366f1, 20, 0.5, 0, 0);
+}
+
+.welcome-subtitle {
+    -fx-font-size: 18px;
+    -fx-text-fill: #cbd5e1;
+}
+
+.welcome-button {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: 600;
+    -fx-padding: 12px 32px;
+    -fx-background-radius: 8px;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+    -fx-min-width: 200px;
+}
+
+.welcome-button:hover {
+    -fx-background-color: #4f46e5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0, 0, 4);
+}
+
+.welcome-button:pressed {
+    -fx-background-color: #4f46e5;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.3), 4, 0, 0, 2);
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f8fafc;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 16px;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #475569;
+    -fx-border-color: #6366f1;
+}
+
+.button:pressed {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: white;
+}
+
+.button:focused {
+    -fx-border-color: #6366f1;
+    -fx-border-width: 2;
+}
+
+.button:default {
+    -fx-background-color: #6366f1;
+    -fx-text-fill: white;
+    -fx-border-color: #6366f1;
+}
+
+.button:default:hover {
+    -fx-background-color: #4f46e5;
+}
+
+/* Dialogs */
+.dialog-pane {
+    -fx-background-color: #1e293b;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: transparent;
+}
+
+.dialog-pane .header-panel .label {
+    -fx-text-fill: #f8fafc;
+}
+
+.dialog-pane .button-bar {
+    -fx-background-color: transparent;
+    -fx-padding: 16px;
+}
+
+.dialog-pane .content {
+    -fx-background-color: transparent;
+}
+
+/* ScrollPane */
+.scroll-pane {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+}
+
+.scroll-pane .viewport {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar .thumb {
+    -fx-background-color: #334155;
+    -fx-background-radius: 4px;
+    -fx-min-width: 8px;
+    -fx-min-height: 8px;
+}
+
+.scroll-pane .scroll-bar .thumb:hover {
+    -fx-background-color: #475569;
+}
+
+.scroll-pane .scroll-bar .track {
+    -fx-background-color: transparent;
+}
+
+.scroll-pane .scroll-bar .increment-button,
+.scroll-pane .scroll-bar .decrement-button {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+
+/* SplitPane */
+.split-pane {
+    -fx-background-color: transparent;
+}
+
+.split-pane .divider {
+    -fx-background-color: #334155;
+    -fx-padding: 0 2px;
+}
+
+.split-pane .divider:hover {
+    -fx-background-color: #6366f1;
+}
+
+/* Labels */
+.label {
+    -fx-text-fill: #f8fafc;
+}
+
+/* TextField / TextArea */
+.text-field, .text-area {
+    -fx-background-color: #0f172a;
+    -fx-text-fill: #f8fafc;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-background-radius: 4px;
+    -fx-padding: 8px 12px;
+    -fx-font-family: "JetBrains Mono", "Fira Code", "Consolas", monospace;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #6366f1;
+    -fx-border-width: 2;
+}
+
+.text-area .scroll-bar .thumb {
+    -fx-background-color: #334155;
+    -fx-background-radius: 4px;
+}
+
+/* CheckBox / RadioButton */
+.check-box, .radio-button {
+    -fx-text-fill: #f8fafc;
+}
+
+.check-box .box, .radio-button .dot {
+    -fx-background-color: #0f172a;
+    -fx-border-color: #334155;
+    -fx-border-width: 2;
+}
+
+.check-box:selected .box {
+    -fx-background-color: #6366f1;
+    -fx-border-color: #6366f1;
+}
+
+.check-box .mark, .radio-button .dot {
+    -fx-background-color: white;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: #6366f1;
+    -fx-border-color: #6366f1;
+}
+
+/* Tooltip */
+.tooltip {
+    -fx-background-color: #334155;
+    -fx-text-fill: #f8fafc;
+    -fx-border-color: #334155;
+    -fx-border-width: 1;
+    -fx-background-radius: 4px;
+    -fx-padding: 6px 10px;
+    -fx-font-size: 11px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.4), 10, 0, 0, 4);
+}
+
+/* Progress Bar */
+.progress-bar {
+    -fx-background-color: #334155;
+    -fx-border-radius: 4px;
+    -fx-background-radius: 4px;
+}
+
+.progress-bar .bar {
+    -fx-background-color: #6366f1;
+    -fx-background-radius: 4px;
+}
+
+/* Separator */
+.separator {
+    -fx-background-color: #334155;
+}
+
+/* Alert */
+.alert {
+    -fx-background-color: #1e293b;
+}
+
+.alert .dialog-pane {
+    -fx-background-color: #1e293b;
+}
+
+.alert .dialog-pane .header-panel .label {
+    -fx-text-fill: #f8fafc;
+}
+
+.alert .dialog-pane .content .label {
+    -fx-text-fill: #cbd5e1;
+}
+
+/* Syntax highlighting colors (for future use) */
+.keyword { -fx-fill: #c792ea; }
+.string { -fx-fill: #ecc48d; }
+.comment { -fx-fill: #546e7a; }
+.number { -fx-fill: #f78c6c; }
+.function { -fx-fill: #82aaff; }
+.type { -fx-fill: #ffcb6b; }
+.operator { -fx-fill: #89ddff; }

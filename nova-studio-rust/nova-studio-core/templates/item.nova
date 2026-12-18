@@ -1,0 +1,34 @@
+// NOVA "item" template.
+//
+// Adds a custom item to the game and reacts to player events.
+// The mod id below is replaced by NOVA Studio with the project id when the
+// project is generated.
+
+mod "nova_starter" {
+    name = "Nova Starter"
+    version = "1.0.0"
+}
+
+item ruby {
+    name = "Ruby"
+    texture = "nova_starter:item/ruby"
+    stack_size = 64
+    rarity = rare
+}
+
+on game_start() {
+    log("NOVA-MOD-LOADED nova_starter: custom item mod loaded")
+}
+
+on player_join(player) {
+    player.send_message(player.name + ", this mod adds the item Ruby!")
+}
+
+command "ruby_info" {
+    description = "Show information about the Ruby item"
+
+    execute(player) {
+        player.send_message("Ruby: a rare item added by nova_starter")
+        log("ruby_info used by " + player.name)
+    }
+}

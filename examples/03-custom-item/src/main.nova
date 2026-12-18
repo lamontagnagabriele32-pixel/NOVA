@@ -1,0 +1,11 @@
+mod "ruby_mod" {
+    name = "Ruby Mod"
+    version = "1.0.0"
+}
+
+item ruby {
+    name = "Ruby"
+    texture = "textures/item/ruby.png"
+    stack_size = 64
+    rarity = rare
+}

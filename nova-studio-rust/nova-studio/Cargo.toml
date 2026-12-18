@@ -1,0 +1,35 @@
+[package]
+name = "nova-studio"
+version = "0.1.0"
+edition = "2021"
+description = "Professional IDE for NOVA Mod Development"
+authors = ["NOVA Team"]
+license = "MIT"
+repository = "https://github.com/lamontagnagabriele32-pixel/NOVA"
+readme = "../README.md"
+categories = ["development-tools", "ide", "gui"]
+keywords = ["nova", "minecraft", "modding", "ide", "editor"]
+
+[dependencies]
+nova-studio-core = { path = "../nova-studio-core" }
+nova-studio-gui = { path = "../nova-studio-gui" }
+nova-studio-editor = { path = "../nova-studio-editor" }
+nova-studio-compiler = { path = "../nova-studio-compiler" }
+nova-studio-runtime = { path = "../nova-studio-runtime" }
+nova-studio-lsp = { path = "../nova-studio-lsp" }
+nova-studio-dap = { path = "../nova-studio-dap" }
+nova-studio-wiki = { path = "../nova-studio-wiki" }
+nova-studio-designers = { path = "../nova-studio-designers" }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+thiserror = { workspace = true }
+eframe = { workspace = true }
+image = { version = "0.24", features = ["png"] }
+
+[[bin]]
+name = "nova-studio"
+path = "src/main.rs"

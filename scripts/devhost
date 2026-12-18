@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Starts the simulated dev host (NOT Minecraft) for one or more project directories.
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"
+exec java -cp "$(ls -d "$ROOT"/build/classes/* | grep -v tests- | tr '\n' ':')" dev.nova.devtools.DevHost "$@"

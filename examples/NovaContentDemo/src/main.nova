@@ -1,0 +1,48 @@
+mod "novacontentdemo" {
+    name = "Nova Content Demo"
+    version = "1.0.0"
+}
+
+creative_tab nova_tab {
+    name = "nova_tab"
+    title = "Nova Content Demo"
+    icon = "ruby"
+}
+
+item ruby {
+    name = "Ruby"
+    texture = "novacontentdemo:item/ruby"
+    stack_size = 64
+    rarity = rare
+}
+
+block ruby_block {
+    name = "Block of Ruby"
+    texture = "novacontentdemo:block/ruby_block"
+    hardness = 5.0
+    resistance = 6.0
+    light_level = 0
+    sound_type = "metal"
+    map_color = "diamond"
+    creative_tab = "nova_tab"
+}
+
+block ruby_ore {
+    name = "Ruby Ore"
+    texture = "novacontentdemo:block/ruby_ore"
+    hardness = 3.0
+    resistance = 5.0
+    sound_type = "stone"
+    map_color = "red"
+    requires_correct_tool = true
+    creative_tab = "nova_tab"
+}
+
+// Fired by the Nova launcher in the same JVM, right before Minecraft's own main() runs.
+on game_start() {
+    log("NOVA-MOD-LOADED novacontentdemo: Nova Content Demo loaded successfully")
+}
+
+on game_stop() {
+    log("NOVA-MOD-STOPPING novacontentdemo")
+}

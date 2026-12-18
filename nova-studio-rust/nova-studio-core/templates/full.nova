@@ -1,0 +1,81 @@
+// NOVA "full" template.
+//
+// A complete mod: content (tab, item, block, recipe), event handlers and a
+// command. The mod id below is replaced by NOVA Studio with the project id
+// when the project is generated.
+
+mod "nova_starter" {
+    name = "Nova Starter"
+    version = "1.0.0"
+}
+
+creative_tab starter_tab {
+    name = "starter_tab"
+    title = "Nova Starter"
+    icon = "ruby"
+}
+
+item ruby {
+    name = "Ruby"
+    texture = "nova_starter:item/ruby"
+    stack_size = 64
+    rarity = rare
+}
+
+block ruby_block {
+    name = "Block of Ruby"
+    texture = "nova_starter:block/ruby_block"
+    hardness = 5.0
+    resistance = 6.0
+    sound_type = "metal"
+    map_color = "diamond"
+    requires_correct_tool = true
+    creative_tab = "starter_tab"
+}
+
+recipe ruby_block_from_ingots {
+    type = crafting_shaped
+    pattern = "[\"###\", \"###\", \"###\"]"
+    key = "{\"#\": \"ruby\"}"
+    result = "ruby_block"
+    count = 1
+}
+
+recipe ruby_from_block {
+    type = crafting_shapeless
+    ingredients = "[\"ruby_block\"]"
+    result = "ruby"
+    count = 9
+}
+
+on game_start() {
+    log("NOVA-MOD-LOADED nova_starter: full mod loaded successfully")
+}
+
+on game_stop() {
+    log("NOVA-MOD-STOPPING nova_starter")
+}
+
+on tick(n) {
+    if n == 1 {
+        log("First tick in Minecraft!")
+    }
+}
+
+on player_join(player) {
+    player.send_message("Welcome, " + player.name + "!")
+    log("Player joined: " + player.name)
+}
+
+on block_break(player, pos) {
+    log(player.name + " broke block at " + pos.x + "," + pos.y + "," + pos.z)
+}
+
+command "ruby_info" {
+    description = "Show information about the Ruby item"
+
+    execute(player) {
+        player.send_message("Ruby: a rare item added by nova_starter")
+        log("ruby_info used by " + player.name)
+    }
+}

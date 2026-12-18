@@ -1,0 +1,23 @@
+name: Loader and mod tests
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - run: pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/test.ps1
+      - run: pwsh -NoProfile -ExecutionPolicy Bypass -File scripts/verify-examples.ps1
+      - run: .\gradlew.bat -PwithDevTools :nova-runtime:runDevToolsTests --console=plain

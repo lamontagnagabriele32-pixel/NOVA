@@ -1,0 +1,21 @@
+[package]
+name = "nova-studio-designers"
+version = "0.1.0"
+edition = "2021"
+description = "Visual Designers for NOVA Studio"
+
+[dependencies]
+nova-studio-core = { path = "../nova-studio-core" }
+nova-studio-gui = { path = "../nova-studio-gui" }
+anyhow = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+tokio = { workspace = true }
+tracing = { workspace = true }
+thiserror = { workspace = true }
+uuid = { workspace = true }
+parking_lot = { workspace = true }
+egui = { workspace = true }
+egui_extras = { workspace = true }
+eframe = { workspace = true }
+async-trait = { workspace = true }

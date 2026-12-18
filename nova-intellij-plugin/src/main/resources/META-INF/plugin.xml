@@ -1,0 +1,25 @@
+<!-- UNVERIFIED: never loaded in an IDE. -->
+<idea-plugin>
+    <id>dev.nova.intellij</id>
+    <name>Nova</name>
+    <vendor>Nova</vendor>
+    <description>Language support and tooling for the Nova modding language (.nova).</description>
+    <depends>com.intellij.modules.platform</depends>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <fileType name="Nova" implementationClass="dev.nova.intellij.NovaFileType" fieldName="INSTANCE" language="Nova" extensions="nova"/>
+        <lang.syntaxHighlighterFactory language="Nova" implementationClass="dev.nova.intellij.NovaSyntaxHighlighterFactory"/>
+        <externalAnnotator language="Nova" implementationClass="dev.nova.intellij.NovaExternalAnnotator"/>
+    </extensions>
+
+    <actions>
+        <group id="Nova.Menu" text="Nova" popup="true">
+            <add-to-group group-id="ToolsMenu" anchor="last"/>
+            <action id="Nova.ReloadMod" class="dev.nova.intellij.ReloadModAction" text="Reload Mod"
+                    description="Compile the project's .nova file and send a live patch to the running dev host"/>
+            <action id="Nova.RunDevHost" class="dev.nova.intellij.RunDevHostAction" text="Run Dev Host (simulated game, not Minecraft)"
+                    description="Starts the headless Nova dev host for this project"/>
+            <action id="Nova.OpenWiki" class="dev.nova.intellij.OpenWikiAction" text="Open Nova Wiki"/>
+        </group>
+    </actions>
+</idea-plugin>
