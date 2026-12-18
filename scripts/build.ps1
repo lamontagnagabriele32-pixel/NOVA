@@ -2,12 +2,13 @@
 $ErrorActionPreference = "Stop"
 $root = Resolve-Path "$PSScriptRoot\.."
 $javac = "javac"
-$jar = "jar"
+$jarExecutable = "jar"
 if ($env:NOVA_JAVA) {
     $javac = Join-Path (Split-Path $env:NOVA_JAVA -Parent) "javac.exe"
-    $jar = Join-Path (Split-Path $env:NOVA_JAVA -Parent) "jar.exe"
+    $jarExecutable = Join-Path (Split-Path $env:NOVA_JAVA -Parent) "jar.exe"
     if (-not (Test-Path -LiteralPath $javac)) { throw "javac.exe not found next to $env:NOVA_JAVA (is it a JRE?)" }
 }
+$jarExecutable = (Get-Command -CommandType Application -Name $jarExecutable -ErrorAction Stop | Select-Object -First 1).Source
 Write-Host "javac: $javac"
 New-Item -ItemType Directory -Force (Join-Path $root "build\libs") | Out-Null
 
@@ -74,11 +75,11 @@ $missingAsm = $asmPaths | Where-Object { -not (Test-Path $_) }
 if ($missingAsm.Count -gt 0) {
     Write-Host "Downloading ASM..."
     $wc = New-Object System.Net.WebClient
-    foreach ($jar in $missingAsm) {
-        $name = [IO.Path]::GetFileName($jar)
+    foreach ($libraryFile in $missingAsm) {
+        $name = [IO.Path]::GetFileName($libraryFile)
         $artifact = $name -replace '-9\.7\.jar$', ''
         $url = "https://repo.maven.apache.org/maven2/org/ow2/asm/$artifact/9.7/$name"
-        $wc.DownloadFile($url, $jar)
+        $wc.DownloadFile($url, $libraryFile)
     }
 }
 $asmCP = $asmPaths -join ";"
@@ -119,11 +120,11 @@ $missingFx = $javafxPaths | Where-Object { -not (Test-Path $_) }
 if ($missingFx.Count -gt 0) {
     Write-Host "Downloading JavaFX..."
     $wc = New-Object System.Net.WebClient
-    foreach ($jar in $missingFx) {
-        $name = [IO.Path]::GetFileName($jar)
+    foreach ($libraryFile in $missingFx) {
+        $name = [IO.Path]::GetFileName($libraryFile)
         $artifact = ($name -replace '\.jar$', '') -replace '\.', '-'
         $url = "https://repo.maven.apache.org/maven2/org/openjfx/$artifact/21.0.4/$artifact-21.0.4-win.jar"
-        $wc.DownloadFile($url, $jar)
+        $wc.DownloadFile($url, $libraryFile)
     }
 }
 $javafxCP = $javafxPaths -join ";"
@@ -165,15 +166,34 @@ Agent-Class: dev.nova.adapter.agent.NovaAgent
 Can-Redefine-Classes: true
 Can-Retransform-Classes: true
 "@ | Out-File -Encoding ascii $manifestPath
-            & $jar -cfm $jarPath $manifestPath -C $classDir .
+            & $jarExecutable -cfm $jarPath $manifestPath -C $classDir .
             if ($LASTEXITCODE -ne 0) { throw "packaging failed: $m" }
             Remove-Item $manifestPath
         } else {
-            & $jar -cf $jarPath -C $classDir .
+            & $jarExecutable -cf $jarPath -C $classDir .
             if ($LASTEXITCODE -ne 0) { throw "packaging failed: $m" }
         }
     }
 }
 
+# A cold build must produce an actual Java agent, even when dependencies were just downloaded.
+Add-Type -AssemblyName System.IO.Compression.FileSystem
+foreach ($module in $allModules) {
+    $artifact = Join-Path $jarsDir "$module.jar"
+    $archive = [System.IO.Compression.ZipFile]::OpenRead($artifact)
+    try {
+        if (-not ($archive.Entries | Where-Object { $_.FullName.EndsWith('.class') } | Select-Object -First 1)) {
+            throw "No compiled classes in $artifact"
+        }
+        if ($module -eq 'nova-adapter') {
+            $reader = [System.IO.StreamReader]::new($archive.GetEntry('META-INF/MANIFEST.MF').Open())
+            try { $manifest = $reader.ReadToEnd() } finally { $reader.Dispose() }
+            if ($manifest -notmatch '(?m)^Premain-Class: dev\.nova\.adapter\.agent\.NovaAgent\s*$' -or
+                -not $archive.GetEntry('dev/nova/adapter/agent/NovaAgent.class')) {
+                throw "Missing agent declaration or entry class in $artifact"
+            }
+        }
+    } finally { $archive.Dispose() }
+}
 Write-Host "BUILD OK -> $root\build\classes"
 Write-Host "JARs created -> $root\build\jars"

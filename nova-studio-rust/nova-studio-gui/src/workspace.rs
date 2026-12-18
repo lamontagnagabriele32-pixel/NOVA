@@ -41,6 +41,19 @@ impl Document {
     }
 }
 
+// Read-only operations such as opening documentation must never save an editor buffer.
+fn saves_document(action: &str, args: &[String]) -> bool {
+    let command = if action == "Terminal" {
+        args.first().map(String::as_str).unwrap_or_default()
+    } else {
+        action
+    };
+    matches!(
+        command.to_ascii_lowercase().as_str(),
+        "validate" | "build" | "test" | "runclient" | "debug" | "reload" | "check"
+    )
+}
+
 pub struct Workspace {
     home: String,
     location: String,
@@ -171,7 +184,7 @@ impl Workspace {
                 "--template".into(),
                 self.template.clone(),
             ];
-        } else if action != "Diagnostics" {
+        } else if saves_document(action, &args) {
             if let Some(doc) = &mut self.doc {
                 doc.save()?;
             }
@@ -229,7 +242,13 @@ impl Workspace {
             return Ok(());
         }
         self.task = None;
-        let log = result??;
+        let log = match result? {
+            Ok(log) => log,
+            Err(error) => {
+                self.history += &format!("\n> {} failed\n{error:#}", self.action);
+                return Err(error);
+            }
+        };
         if self.scenario.is_some() {
             let expected: &[&str] = match self.action.as_str() {
                 "Diagnostics" => &["0 diagnostics"],
@@ -486,5 +505,41 @@ impl eframe::App for Workspace {
                 ui.label("Save your edits, then run validate, build and test. RunClient requires a licensed local game.");
             }
         });
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn read_only_operations_preserve_unsaved_edits() {
+        for action in ["Docs", "doctor", "Diagnostics"] {
+            assert!(!saves_document(action, &[]));
+        }
+        assert!(!saves_document(
+            "Terminal",
+            &["help".into(), "build".into()]
+        ));
+        assert!(saves_document("Terminal", &["BUILD".into()]));
+        assert!(saves_document("runClient", &[]));
+    }
+
+    #[test]
+    fn document_access_stays_inside_project() -> Result<()> {
+        let root = std::env::temp_dir().join(format!("studio-doc-{}", std::process::id()));
+        fs::create_dir(&root)?;
+        let project = root.join("project");
+        fs::create_dir(&project)?;
+        let file = root.join("outside.nova");
+        fs::write(&file, "external")?;
+        assert!(Document::open(&project, &project.join("../outside.nova")).is_err());
+        let valid = project.join("main.nova");
+        fs::write(&valid, "source")?;
+        assert_eq!(Document::open(&project, &valid)?.text, "source");
+        fs::remove_file(valid)?;
+        fs::remove_file(file)?;
+        fs::remove_dir(project)?;
+        fs::remove_dir(root)?;
+        Ok(())
     }
 }
